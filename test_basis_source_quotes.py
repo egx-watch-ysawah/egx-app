@@ -269,7 +269,7 @@ def main():
                 document_quotes += 1
                 continue
             if ARABIC.search(q) and (bs.get('statement_url') or bs.get('document')) and str(bs.get('field') or '') in (
-                    'statement title page', 'statement heading', 'appendix_title'):
+                    'statement title page', 'statement heading', 'appendix_title', 'contents_page'):
                 document_quotes += 1
                 continue
             # the reader's own note, naming the document's own words: a real line, and one this suite can find in the tree

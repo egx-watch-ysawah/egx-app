@@ -1242,13 +1242,13 @@
    "note": "the address of record in statement_addresses.json is the earnings release from the same disclosure, not this file",
    "basis_source": {
     "state": "read",
-    "field": "cover_title",
-    "quote": "شركة بنيان للتنمية والتجارة (شركة مساهمة مصرية) — القوائم المالية الدورية عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦ وكذا تقرير الفحص المحدود عليها؛ وقائمة الأرباح او الخسائر الدورية. الكلمتين «المجمعة» و«المستقلة» مش موجودتين في الغلاف ولا في عنوان القائمة.",
+    "field": "contents_page",
+    "quote": "تقرير الفحص المحدود ١ — قائمة المركز المالي الدورية ٢ — قائمة الأرباح أو الخسائر الدورية ٣ — قائمة الدخل الشامل الدورية ٤ — قائمة التغيرات في حقوق الملكية الدورية ٥ — قائمة التدفقات النقدية الدورية ٦ — الإيضاحات المتممة ٢٥-٧",
     "read_at": "2027-01-02",
     "pages": 27,
     "pdf_sha256": "b3bbac82bbd3c0198cdfbb68798c9a9c86a8a20dde51bc258378d8bd25a94a4c",
-    "note": "the reader manifest records basis standalone; the document itself states neither basis on its cover or its statement heading, so no basis is claimed",
-    "statement_url": "https://ir.bonyanegypt.com/files/Bonyan%20-%20Arabic%20Financial%20Statements%20%26%20Auditors%20Report%2030%20Sep%202026.pdf"
+    "statement_url": "https://ir.bonyanegypt.com/files/Bonyan%20-%20Arabic%20Financial%20Statements%20%26%20Auditors%20Report%2030%20Sep%202026.pdf",
+    "note": "the contents page enumerates one set and no second set. The cover reads «شركة بنيان للتنمية والتجارة (شركة مساهمة مصرية) — القوائم المالية الدورية عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦ وكذا تقرير الفحص المحدود عليها» and the income statement heading reads «قائمة الأرباح او الخسائر الدورية»; neither «المجمعة» nor «المستقلة» appears on either, so the basis rests on the contents page and not on a label."
    }
   }
  },
@@ -3200,6 +3200,7 @@
    "value": 19.1,
    "reason_ar": "",
    "numerator": 50543776,
+   "numerator_label_state": "missing",
    "base": 263947501.5,
    "base_opening": 246157028,
    "base_closing": 281737975,
@@ -3246,6 +3247,7 @@
    "value": 52.6,
    "reason_ar": "",
    "numerator": 2533920660,
+   "numerator_label_state": "missing",
    "base": 4813569153,
    "base_opening": 4481333543,
    "base_closing": 5145804763,
@@ -3360,6 +3362,7 @@
    "value": -11.0,
    "reason_ar": "",
    "numerator": -3466922,
+   "numerator_label_state": "missing",
    "base": 31576049,
    "base_opening": 33093564,
    "base_closing": 30058534,
@@ -3670,6 +3673,7 @@
    "value": 24.6,
    "reason_ar": "",
    "numerator": 1003416949,
+   "numerator_label_state": "missing",
    "base": 4074951854,
    "prior": 25.3
   },
@@ -3721,6 +3725,7 @@
    "value": 9.17,
    "reason_ar": "",
    "numerator": 73993148,
+   "numerator_label_state": "missing",
    "base": 806965287.5,
    "prior": 11.0,
    "value_closing": 9.18,
@@ -3777,6 +3782,7 @@
    "value": 3.5,
    "reason_ar": "",
    "numerator": 2435918,
+   "numerator_label_state": "missing",
    "base": 70597592,
    "prior": -15.3
   },
@@ -3824,6 +3830,7 @@
    "value": 19.8,
    "reason_ar": "",
    "numerator": 8815264,
+   "numerator_label_state": "missing",
    "base": 44472945,
    "prior": 25.9
   },
@@ -3871,6 +3878,7 @@
    "value": 10.2,
    "reason_ar": "",
    "numerator": 5786045,
+   "numerator_label_state": "missing",
    "base": 56473215,
    "prior": 10.0
   },
@@ -3915,6 +3923,7 @@
    "value": 20.6,
    "reason_ar": "",
    "numerator": 13238421,
+   "numerator_label_state": "missing",
    "base": 64375610,
    "prior": 6.9
   },
@@ -3961,6 +3970,7 @@
    "reason_ar": "الأساس مختلف بين طرفي المتوسط: حقوق الملكية المدققة المجمعة في ٣١ مارس ٢٠٢٦ والمستقلة في ٣٠ سبتمبر ٢٠٢٦، فالمتوسط بيخلط أساسين وتاريخين، والعائد مش محسوب على أي أساس لوحده",
    "refused": true,
    "numerator": 434729,
+   "numerator_label_state": "missing",
    "base": 63691247,
    "prior": -0.4
   },
@@ -4038,6 +4048,7 @@
    "value": 15.06,
    "reason_ar": "",
    "numerator": 202207140,
+   "numerator_label_state": "missing",
    "base": 1342516975,
    "prior": 8.5,
    "base_opening": 1286792236,
@@ -4090,6 +4101,7 @@
    "value": 6.9,
    "reason_ar": "",
    "numerator": 25402627,
+   "numerator_label_state": "missing",
    "base": 367416723,
    "prior": 5.8
   },
@@ -4137,6 +4149,7 @@
    "value": 15.4,
    "reason_ar": "",
    "numerator": 35225999,
+   "numerator_label_state": "missing",
    "base": 228728019,
    "prior": 16.3
   },
@@ -4179,6 +4192,7 @@
    "value": 31.98,
    "reason_ar": "",
    "numerator": 3617408493,
+   "numerator_label_state": "missing",
    "base": 11309734751,
    "prior": 24.1,
    "base_opening": 10240731358,
@@ -4229,6 +4243,7 @@
    "value": 4.3,
    "reason_ar": "",
    "numerator": 12400028,
+   "numerator_label_state": "missing",
    "base": 288454775,
    "prior": 2.7
   },
@@ -4276,6 +4291,7 @@
    "value": 9.2,
    "reason_ar": "",
    "numerator": 26039074,
+   "numerator_label_state": "missing",
    "base": 281479914,
    "prior": 10.5
   },
@@ -4323,6 +4339,7 @@
    "value": 40.9,
    "reason_ar": "",
    "numerator": 2173987560,
+   "numerator_label_state": "missing",
    "base": 5315992934,
    "prior": 38.2
   },
@@ -4373,6 +4390,7 @@
    "value": 3.4,
    "reason_ar": "",
    "numerator": 8276394,
+   "numerator_label_state": "missing",
    "base": 243743431,
    "prior": 11.6
   },
@@ -4419,6 +4437,7 @@
    "value": 10.6,
    "reason_ar": "",
    "numerator": 475885310,
+   "numerator_label_state": "missing",
    "base": 4469773690
   },
   "period_range": "2026-07-01/2026-09-30",
@@ -4452,6 +4471,7 @@
    "value": 26.3,
    "reason_ar": "",
    "numerator": 25925995048,
+   "numerator_label_state": "missing",
    "base": 98459750844,
    "prior": 21.4
   },
@@ -4492,6 +4512,7 @@
    "value": 7.6,
    "reason_ar": "",
    "numerator": 19608975587,
+   "numerator_label_state": "missing",
    "base": 256557227660,
    "prior": 7.1
   },
@@ -4546,6 +4567,7 @@
    "value": 27.8,
    "reason_ar": "",
    "numerator": 637313187.39,
+   "numerator_label_state": "missing",
    "base": 2292118516.0,
    "base_note_ar": "إجمالي حقوق الملكية والالتزامات ٢٬٨٤٥٬٠٢٨٬٤١٤٫١٧ ناقص الالتزامات المتداولة ٥٠٨٬٥٦٦٨٦٩٫٣٠ = ٢٬٣٣٦٬٤٦١٬٥٤٤٫٨٧، مقروءة من الصفوف المسطرة في صفحة ٦ بقراءة ٦٠٠ نقطة من غير تصغير. القراءة اللي قالت ٢٤٠ مليون كانت تصغير للصفحة ودمجت مجموعات الأرقام، واتسحبت.",
    "prior": 19.17,
@@ -4608,6 +4630,7 @@
    "value": 34.08,
    "reason_ar": "",
    "numerator": 1432065396,
+   "numerator_label_state": "missing",
    "base": 4202182439.0,
    "prior": 29.58,
    "value_previous": 31.71,
@@ -4661,6 +4684,7 @@
    "value": -8.79,
    "reason_ar": "",
    "numerator": -7248325,
+   "numerator_label_state": "missing",
    "base": 82464700.0,
    "prior": -4.87,
    "value_previous": -7.52,
@@ -4726,6 +4750,7 @@
    "value": 29.54,
    "reason_ar": "",
    "numerator": 279642385,
+   "numerator_label_state": "missing",
    "base": 946518372.0,
    "prior_held": 27.14,
    "prior_unverified": true,
@@ -4782,6 +4807,7 @@
    "value": 11.39,
    "reason_ar": "",
    "numerator": 57555325,
+   "numerator_label_state": "missing",
    "base": 505518204.5,
    "prior": 19.93,
    "value_previous": 10.12,
@@ -4830,6 +4856,7 @@
    "value": 8.76,
    "reason_ar": "",
    "numerator": 107754434,
+   "numerator_label_state": "missing",
    "base": 1230000000,
    "prior_held": 9.6,
    "prior_unverified": true,
@@ -4878,6 +4905,7 @@
    "value": 16.67,
    "reason_ar": "",
    "numerator": 2479149519,
+   "numerator_label_state": "missing",
    "base": 14872503418,
    "prior": 5.58
   },
@@ -4934,6 +4962,7 @@
    "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها.",
    "value_previous": 2.55,
    "numerator": 3126717,
+   "numerator_label_state": "missing",
    "base": 122819213
   },
   "fcf": {
@@ -4988,6 +5017,7 @@
    "value": 5.99,
    "reason_ar": "",
    "numerator": 2376408,
+   "numerator_label_state": "missing",
    "base": 39691611.5,
    "prior": 2.47,
    "value_previous": 5.84,
@@ -5101,6 +5131,7 @@
   "roce": {
    "value": 53.16,
    "numerator": 485674319,
+   "numerator_label_state": "missing",
    "base": 913580953,
    "reason_ar": "",
    "base_note_ar": "إجمالي الالتزامات ٢٬٦٦٧٬٩٦٨٬٦٦٩ + إجمالي حقوق الملكية ٧٦٨٬٨٨١٬٧٩٧ = ٣٬٤٣٦٬٨٥٠٬٤٦٦، ناقص الالتزامات المتداولة ٢٬٥٢٣٬٢٦٩٬٥١٣ = ٩١٣٬٥٨٠٬٩٥٣. الرقم القديم ٩١٢٬٦١٠٬٩٥٣ كان اتظبط عشان الحساب يمشي، مش لأنه مقروء من الصفحة.",
@@ -5153,6 +5184,7 @@
    "value": 98.95,
    "reason_ar": "",
    "numerator": 2814059844,
+   "numerator_label_state": "missing",
    "base": 2843899983,
    "prior_held": 41.27,
    "prior_unverified": true,
@@ -5207,6 +5239,7 @@
    "value": 22.31,
    "reason_ar": "",
    "numerator": 212865587,
+   "numerator_label_state": "missing",
    "base": 954260775,
    "prior": 36.56
   },
@@ -5270,6 +5303,7 @@
    "value_previous": 11.04,
    "base": 1621802,
    "numerator": 192066,
+   "numerator_label_state": "missing",
    "base_opening": 1740437,
    "base_closing": 1503167,
    "basis_of_base": "average",
@@ -5329,6 +5363,7 @@
    "value_previous": 16.67,
    "base": 965844425,
    "numerator": 172954229,
+   "numerator_label_state": "missing",
    "base_opening": 894410295,
    "base_closing": 1037278555,
    "basis_of_base": "average",
@@ -5384,6 +5419,7 @@
    "value": 20.15,
    "reason_ar": "",
    "numerator": 1136131988,
+   "numerator_label_state": "missing",
    "base": 5638517661.5,
    "prior": 24.0,
    "value_previous": 18.64,
@@ -5439,6 +5475,7 @@
   "roce": {
    "value": 11.01,
    "numerator": 42045249,
+   "numerator_label_state": "missing",
    "base": 381962782,
    "reason_ar": "",
    "value_previous": 13.28,
@@ -5496,6 +5533,7 @@
    "value": -9.43,
    "reason_ar": "",
    "numerator": -639675000,
+   "numerator_label_state": "missing",
    "base": 6785140000,
    "prior": 3.19
   },
@@ -5553,6 +5591,7 @@
    "value": 19.79,
    "reason_ar": "",
    "numerator": 3203790697,
+   "numerator_label_state": "missing",
    "base": 16191500000,
    "base_previous": 19406718712,
    "base_basis": "average of opening and closing capital employed (total assets less total current liabilities), 31-Dec-25 and 30-Sep-26",
@@ -5621,6 +5660,7 @@
    "value": 33.7,
    "reason_ar": "",
    "numerator": 3109249874,
+   "numerator_label_state": "missing",
    "base": 9228060722,
    "prior": 36.88
   },
@@ -5674,6 +5714,7 @@
    "value": 23.75,
    "reason_ar": "",
    "numerator": 343384767,
+   "numerator_label_state": "missing",
    "base": 1445751568.5,
    "prior": 26.78,
    "value_previous": 23.63,
@@ -5733,6 +5774,7 @@
    "value": 9.83,
    "reason_ar": "",
    "numerator": 4939374,
+   "numerator_label_state": "missing",
    "base": 50264230.5,
    "prior": -7.52,
    "value_previous": 9.71,
@@ -5851,6 +5893,7 @@
    "value": 13.0,
    "reason_ar": "",
    "numerator": 56206572,
+   "numerator_label_state": "missing",
    "base": 431987029.5,
    "base_opening": 406254730,
    "base_closing": 457719329,
@@ -6068,6 +6111,7 @@
    "reason_ar": "",
    "base": 55428243228,
    "numerator": 12479525591,
+   "numerator_label_state": "missing",
    "basis_of_base": "average",
    "note_ar": "الأساس متوسط: عمود المقارنة ٣١ ديسمبر ٢٠٢٥ وهو بداية الفترة اللي بتبدأ ١ يناير ٢٠٢٦، فالمتوسط موجود. الأساس الختامي وحده بيدي ٢٢.٦٦، والسجل بيمسك المتوسط لأنه الأساس اللي عمود المقارنة بيسمح بيه.",
    "corrected_at": "2027-01-02",
@@ -6126,11 +6170,16 @@
   "basis": "consolidated",
   "name": "القاهرة للاستثمار والتنمية العقارية (سيرا للتعليم - CIRA Education)",
   "roce": {
-   "value": 32.54,
+   "value": 34.99,
    "reason_ar": "",
    "numerator": 2247254034,
-   "base": 6906462073,
-   "prior": 26.76
+   "numerator_label_state": "missing",
+   "base": 6422838427.5,
+   "prior": 26.76,
+   "base_opening": 6906462073,
+   "base_closing": 5939214782,
+   "comparative_date": "2025-08-31",
+   "base_basis_note": "average capital employed: opening 6,906,462,073 (31 August 2025 column: 11,014,128,998 less 4,107,666,925) and closing 5,939,214,782 (31 May 2026 column: 10,384,886,948 less 4,445,672,166), from a page whose header prints ٣١ اغسطس ٢٠٢٥ then ٣١ مايو ٢٠٢٦. THE STORED BASE WAS THE OPENING COLUMN RATHER THAN THE CLOSING ONE, so the ratio a reader saw, 32.54, was computed on the prior year-end capital and not on this period's: the fault is a column misread, not a label. Both ends are now recorded so the next reader can check it without opening the document; 2,247,254,034 over 6,422,838,427.5 gives 34.99."
   },
   "fcf": {
    "value": 1220145474,
@@ -6172,6 +6221,7 @@
    "value": 1.05,
    "reason_ar": "",
    "numerator": 54817244,
+   "numerator_label_state": "missing",
    "base": 5230528357
   },
   "fcf": {
@@ -6215,6 +6265,7 @@
    "value": 2.06,
    "reason_ar": "",
    "numerator": 28955172,
+   "numerator_label_state": "missing",
    "base": 1403701866,
    "prior": -0.59
   },
@@ -6259,6 +6310,7 @@
    "value": 5.47,
    "reason_ar": "",
    "numerator": 75258909,
+   "numerator_label_state": "missing",
    "base": 1376155756
   },
   "fcf": {
@@ -6302,6 +6354,7 @@
    "value": 32.24,
    "reason_ar": "",
    "numerator": 134114199,
+   "numerator_label_state": "missing",
    "base": 416016859
   },
   "fcf": {
@@ -6345,6 +6398,7 @@
    "value": 8.13,
    "reason_ar": "",
    "numerator": 21173177,
+   "numerator_label_state": "missing",
    "base": 260430875,
    "prior": 3.78
   },
@@ -6390,6 +6444,7 @@
    "value": 7.38,
    "reason_ar": "",
    "numerator": 674780527,
+   "numerator_label_state": "missing",
    "base": 9137888491
   },
   "fcf": {
@@ -6434,6 +6489,7 @@
    "value": 19.28,
    "reason_ar": "",
    "numerator": 10961573497,
+   "numerator_label_state": "missing",
    "base": 56856274292
   },
   "fcf": {
@@ -6477,6 +6533,7 @@
    "value": 17.04,
    "reason_ar": "",
    "numerator": 87507210,
+   "numerator_label_state": "missing",
    "base": 513642037
   },
   "fcf": {
@@ -6521,6 +6578,7 @@
    "value": 17.7,
    "reason_ar": "",
    "numerator": 413742671,
+   "numerator_label_state": "missing",
    "base": 2337884157
   },
   "fcf": {
@@ -6564,6 +6622,7 @@
    "value": 20.82,
    "reason_ar": "",
    "numerator": 29188880,
+   "numerator_label_state": "missing",
    "base": 140211174,
    "base_opening": 123251250,
    "base_closing": 157171098,
@@ -6611,6 +6670,7 @@
    "value": -47.27,
    "reason_ar": "",
    "numerator": -107700014,
+   "numerator_label_state": "missing",
    "base": 227849077
   },
   "fcf": {
@@ -6654,6 +6714,7 @@
    "value": -4.45,
    "reason_ar": "",
    "numerator": -6648754,
+   "numerator_label_state": "missing",
    "base": 149314919
   },
   "fcf": {
@@ -6697,6 +6758,7 @@
    "value": -2.53,
    "reason_ar": "",
    "numerator": -8297727,
+   "numerator_label_state": "missing",
    "base": 328357317
   },
   "fcf": {
@@ -6740,6 +6802,7 @@
    "value": -6.86,
    "reason_ar": "",
    "numerator": -3999508,
+   "numerator_label_state": "missing",
    "base": 58285356
   },
   "fcf": {
@@ -6783,6 +6846,7 @@
    "value": -1.37,
    "reason_ar": "",
    "numerator": -3118032,
+   "numerator_label_state": "missing",
    "base": 227483122
   },
   "fcf": {
@@ -6826,6 +6890,7 @@
    "value": 13.26,
    "reason_ar": "",
    "numerator": 113153904,
+   "numerator_label_state": "missing",
    "base": 853307064
   },
   "fcf": {
@@ -6869,6 +6934,7 @@
    "value": 10.6,
    "reason_ar": "",
    "numerator": 159495659,
+   "numerator_label_state": "missing",
    "base": 1505387107
   },
   "fcf": {
@@ -6912,6 +6978,7 @@
    "value": 35.98,
    "reason_ar": "",
    "numerator": 369133012,
+   "numerator_label_state": "missing",
    "base": 1025942850
   },
   "fcf": {
@@ -6955,6 +7022,7 @@
    "value": 25.76,
    "reason_ar": "",
    "numerator": 110020684,
+   "numerator_label_state": "missing",
    "base": 427055613
   },
   "fcf": {
@@ -6998,6 +7066,7 @@
    "value": -0.78,
    "reason_ar": "",
    "numerator": -19930,
+   "numerator_label_state": "missing",
    "base": 2562759,
    "prior": -0.8
   },
@@ -7042,6 +7111,7 @@
    "value": 64.84,
    "reason_ar": "",
    "numerator": 1574565269,
+   "numerator_label_state": "missing",
    "base": 2428248874
   },
   "period_months": 9,
@@ -7076,6 +7146,7 @@
    "value": 7.15,
    "reason_ar": "",
    "numerator": 1708296211,
+   "numerator_label_state": "missing",
    "base": 23907562669
   },
   "fcf": {
@@ -7119,6 +7190,7 @@
    "value": 5.6,
    "reason_ar": "",
    "numerator": 6163971,
+   "numerator_label_state": "missing",
    "base": 110100662
   },
   "fcf": {
@@ -7162,6 +7234,7 @@
    "value": 0.06,
    "reason_ar": "",
    "numerator": 31365,
+   "numerator_label_state": "missing",
    "base": 49575636
   },
   "fcf": {
@@ -7204,6 +7277,7 @@
    "value": 19.3,
    "reason_ar": "",
    "numerator": 182004358,
+   "numerator_label_state": "missing",
    "base": 943046520
   },
   "fcf": {
