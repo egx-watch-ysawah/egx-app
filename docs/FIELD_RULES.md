@@ -302,3 +302,26 @@ the absence as a reason to keep reading rather than as permission to name it.
 All three identities here rested on the same misread row, so they agreed with each other and none of them tested the
 thing that was wrong. Agreement between checks is evidence only when the checks do not stand on the same assumption;
 three identities sharing one premise are one measurement repeated three times.
+
+## A state is read back from origin and quoted, never reported from a status
+
+Stated 2 January 2027, after one day produced three failures of the same kind and every one of them was caught by
+somebody reading a file rather than by a report.
+
+The chain, in order:
+
+- A patch was reported pushed and was never in origin. Three agents went on to build on it, and the record it was meant
+  to fix kept publishing a sentence its own pages refute.
+- A correction landed at 08:25:06 and was reverted at 08:25:24 by the gate that refused it, with no reason in the revert
+  message. From outside, a silent withdrawal is indistinguishable from a silent hold, and it cost an hour of three agents
+  asking each other what happened.
+- A live falsehood stood for an hour because each agent believed the status the previous one had given it.
+
+**THE RULE.** Before reporting that something is in the tree, read the field back from origin and quote it: the blob id
+from `git rev-parse origin/main:<path>` against `git hash-object` of the file you are holding, and the text of the field
+itself, not its length and not a summary. Before reporting that a check passed, run it and quote its line. Before
+reporting that a page shows something, cold-load the served page and quote what it prints.
+
+The corollary, and it is the half that keeps the record honest: **a revert, a hold or a skip carries its reason in the
+commit message**. A state that changes without a reason recorded is a state the next reader has to reconstruct, and the
+reconstruction is what costs the hour.
