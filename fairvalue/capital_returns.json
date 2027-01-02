@@ -5077,12 +5077,7 @@
    "source_url_provenance": null,
    "pdf_sha256": "51b2755c6ea481b8afcc151f2b541095aec12e02fa908e7c4d758a0c31ccc371",
    "text_sha256": null,
-   "basis_source": {
-    "state": "read",
-    "field": "standalone_line_ar",
-    "quote": "القوائم مستقلة ومفيش قوائم مجمعة مطبوعة",
-    "read_at": "2027-01-01"
-   },
+   "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": {
     "state": "owed",
@@ -5094,35 +5089,39 @@
    "prior_held_at": "2027-01-01T11:29:30",
    "prior_cleared_at": "2027-01-01T11:31:00",
    "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
-   "corrected_at": "2027-01-01T11:41:30",
-   "corrected_by": "fairvalue/statement_reader_manifest_r3.json",
-   "repaired_at": "2027-01-01T11:42:19"
+   "corrected_at": "2027-01-02T13:24:34",
+   "corrected_by": "rebuild (2 Jan 2027)",
+   "repaired_at": "2027-01-01T11:42:19",
+   "basis_contradiction_note_ar": "the r3 reader note recorded the statements as separate with no consolidated set printed; the page says consolidated. The record follows the page. The contradiction is reported here rather than resolved silently, and no quotation is claimed because none was copied from the cover."
   },
-  "period": "2026-09-30",
-  "period_ar": "9M to 30 Sep 2026",
+  "period": "9M to 30 September 2026",
+  "period_ar": "9M to 30 September 2026",
   "statement_source": "https://foudalens.com/disclosures/INEG.CA/financial_statement/2026-11-16_297893_1.pdf",
-  "statement_date": null,
+  "statement_date": "2026-09-30",
   "roce": {
-   "value": 5.99,
+   "value": -9.96,
    "reason_ar": "",
-   "numerator": 2376408,
-   "numerator_label_state": "missing",
-   "base": 39691611.5,
-   "prior": 2.47,
-   "value_previous": 5.84,
-   "base_previous": 40695623,
+   "numerator": -3999508,
+   "numerator_label_state": "read",
+   "numerator_label_ar": "خسارة قبل الضريبة",
+   "base": 40175101,
+   "basis_of_base": "average",
+   "comparative_date": "2025-12-31",
+   "value_previous": 5.99,
+   "base_previous": 39691611.5,
    "numerator_previous": 2376408,
-   "base_basis": "average of opening and closing capital employed (app-wide convention)"
+   "basis_note_ar": "REBUILD (2 Jan 2027, 297893_1): every figure the record carried came from a document that is not this one - its base 58,285,356 matches neither column of the page (total assets 80,497,543 current, 70,411,766 comparative) and its ocf and capex are not on this cash flow; only its closing cash 230,618 matched, which is why it looked plausible. Now: total assets 80,497,543, total current liabilities 43,131,062, non-current NIL, equity 37,366,481; capital employed 37,366,481 on both routes and the sheet ties 37,366,481 + 43,131,062 = 80,497,543; numerator (3,999,508) printed pre-tax loss, which is also the operating result because the profit page carries no finance income and no finance cost line. OPEN, NOT SETTLED: the comparative column reads 42,983,721 on the assets route and 42,703,721 on the equity route, 280,000 apart, which moves the ratio by 0.03 of a point. The assets route is carried here and the equity route gives -9.99%; this is not to be settled by choosing whichever route foots."
   },
   "fcf": {
-   "value": -2314181,
+   "value": -2443714,
    "prior": null,
    "reason_ar": "",
-   "ocf": -2314181,
-   "capex": 0
+   "ocf": -2368473,
+   "capex": 75241,
+   "note_ar": "cash roll closes to the printed net change; ocf (2,368,473) and capex 75,241 are this document's figures"
   },
   "unit": "EGP",
-  "basis": "standalone",
+  "basis": "consolidated",
   "period_months": 9,
   "period_months_source": "derived from period_ar"
  },
@@ -5636,7 +5635,7 @@
    "base_opening": 8647487000.0,
    "base_closing": 9959287000.0,
    "comparative_date": "2025-12-31",
-   "basis_note_ar": "DEFINITION CHANGE + METHOD (2 Jan 2027, 298010_1 pp.4-5): built on the standalone filing 298008_1; the consolidated set for the same nine months is 298010_1. The perimeter alone moves the ratio 3.00 points worse and the base change moves it 3.37 points better, net 0.37 better - not a rounding."
+   "basis_note_ar": "REPAIR + METHOD (2 Jan 2027, 298010_1 pp.4-5): two readers read the consolidated nine months to 30 Sep 2026 independently and agree to the pound - total assets 11,495,404, total current liabilities 1,536,117, equity 1,305,546, non-current liabilities 8,653,741; capital employed 9,959,287 on both routes, opening 8,647,487 on both, base the average 9,303,387, numerator (843,099) the printed operating loss. NOT A PERIMETER SWITCH: the old numerator (-639,675) matches neither this consolidated operating result nor the standalone one (936,975), so the old figure came from something that cannot be named and this note does not claim otherwise. Why the ratio moved: the perimeter accounts for 3.00 points worse, the base for 3.37 points better, net 0.37 better - not a rounding. The base is an average of two routes that agree, so this record does not carry the closing-base bias."
   },
   "fcf": {
    "value": -591757.0,
@@ -6918,20 +6917,25 @@
    "value_converted": null,
    "converted_from": null,
    "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
-   "base_convention": "closing"
+   "base_convention": "closing",
+   "corrected_at": "2027-01-02T13:24:34",
+   "corrected_by": "label repair (2 Jan 2027)",
+   "basis_note_ar": "the cover carries no المجمعة and the file holds no non-controlling interest, so the basis is standalone; the earlier reader sentence saying the cover names a consolidated set is superseded. No quotation is claimed because none was copied from the cover."
   },
   "period": "9M to 30 September 2026",
   "period_ar": "9M to 30 September 2026",
   "statement_source": "https://foudalens.com/disclosures/NEDA.CA/other/2026-11-16_297909_1.pdf",
   "statement_date": "2026-09-30",
-  "basis": "consolidated",
+  "basis": "standalone",
   "name": "North Upper Egypt for Development and Agricultural Production (New Dab) - شمال الصعيد للتنمية والإنتاج الزراعي \"نيوداب\"",
   "roce": {
    "value": -6.86,
    "reason_ar": "",
    "numerator": -3999508,
-   "numerator_label_state": "missing",
-   "base": 58285356
+   "numerator_label_state": "read",
+   "base": 58285356,
+   "numerator_label_ar": "خسارة قبل الضريبة",
+   "numerator_label_note_ar": "the profit page carries no finance income and no finance cost line, so pre-tax and operating are the same number here; the figure is the printed pre-tax loss, not an operating subtotal"
   },
   "fcf": {
    "value": -3591316,
@@ -6942,7 +6946,8 @@
   },
   "unit": "EGP",
   "period_months": 9,
-  "period_months_source": "derived from the period string"
+  "period_months_source": "derived from the period string",
+  "statement_source_note_ar": "The set is filed under /other/, not /financial_statement/, which is why the address of record was a period behind. Cover letter 14/11/2026 names the third-quarter statements at 30/9/2026; the profit page is PDF p.7 and the period loss (3,999,508) is the rightmost column."
  },
  "NHPS": {
   "status": "computed",

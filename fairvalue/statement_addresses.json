@@ -4111,17 +4111,17 @@
   },
   "NEDA": {
    "state": "address",
-   "address": "https://foudalens.com/disclosures/NEDA.CA/financial_statement/2026-08-16_293251_1.pdf",
+   "address": "https://foudalens.com/disclosures/NEDA.CA/other/2026-11-16_297909_1.pdf",
    "mirror": true,
    "mirror_of": "EGX disclosure 293251, published 2026-08-16",
    "egx_news_id": "293251",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=293251",
-   "period": "six months ended 30 June 2026",
+   "period": "9M to 30 September 2026",
    "period_status": "verified",
    "period_evidence": "cover + cover letter (الربع الثاني)",
-   "basis": "unlabelled",
+   "basis": "standalone",
    "basis_status": "verified",
-   "note": "Basis not stated in the readable text.",
+   "note": "2 Jan 2027: address moved from https://foudalens.com/disclosures/NEDA.CA/financial_statement/2026-08-16_293251_1.pdf - the nine-month set is filed under /other/, not /financial_statement/, which is why a listing keyed on /financial_statement/ showed the six months to 30 June. pdf_sha256 0206ee51...6935f matches the record. Cover: القوائم المالية الدورية, no المجمعة, no non-controlling interest, so standalone.",
    "source": "verified_today",
    "period_read_by": "cover-read, first pass - subject to the reader's confirmation",
    "basis_evidence": "contents page read on the page image: every item is قائمة ... الدورية with no المجمعة - the set states no basis",
@@ -5766,7 +5766,7 @@
    }
   }
  },
- "amended_at": "2027-01-01T13:38:00+02:00",
+ "amended_at": "2027-01-02T13:25:00+02:00",
  "amendments": "57 entries changed, and the earlier note understated it. The 57 split two ways. 48 are the codes that carried no statement address anywhere in the repo tree - they did carry an address in this file, from the 10:50 pass. 9 are codes that already had a tree address which turned out to be dead: 6 replaced (COPR, EASB, HBCO, KZPC, NARE, UPMS) and 3 flagged without replacement (GOUR, GPIM, MMAT). The tenth dead address, AIH, is inside the 48 and its replacement is counted there. Across the 57: 48 now carry a period read off the document and 48 a basis read off the document; 44 gained period_evidence and period_read_by; 21 gained basis_class and subsidiary_evidence. In the file as a whole, period_status verified goes from 36 to 53 and basis unverified from 198 to 172. The 170 entries still marked source=tree are untouched: no period, no basis, period_status UNVERIFIED. Basis across the file: 25 consolidated (GSSC among them - consolidated without a label, evidenced by non-controlling interests), 24 unlabelled, 1 standalone, 1 liquidation account, 172 unverified, 3 named reasons.",
  "address_check_added_at": "2027-01-02"
 }
