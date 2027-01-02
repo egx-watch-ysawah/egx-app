@@ -9,6 +9,12 @@ export const isV7 = (k: string) => V7_CODES.includes(k) || READY().includes(k);
 const wd = (x: any): any => typeof x === 'string' ? x.replace(/[\u0660-\u0669]/g, (c: string) => String(c.charCodeAt(0) - 0x660)).replace(/(\s*،)?\s*آخر تحديث \d{1,2}:\d{2} (?:صباحًا|مساءً)(،)?\s*/g, ' ').replace(/\( +/g, '(').replace(/ +\)/g, ')') : Array.isArray(x) ? x.map(wd) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k, wd(y)])) : x;
 export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
   const [d, setD] = useState<any>(null);
+  // THE READY LIST ARRIVES AFTER THE FIRST RENDER (main, 2 January 2027, from MPRC). isV7 asks the bundle's code list or
+  // READY(), and READY() is empty until pages/index.json lands. The effect below returned early on that empty list and its
+  // dependencies were [k, fair], so it never ran again when the list arrived: the card rendered nothing, and every sentence
+  // only this card prints - MPRC's price_to_book_ar among them - was in the file and invisible. Depending on the page object
+  // makes the effect re-run when the page and the ready list land.
+  const pgx = usePage(k);
   // TWO SOURCES, AND ONLY ONE OF THEM WAS EVER READ (main, 28 December 2026). The card is mounted with no `fair` prop
   // anywhere, so every page took the bundle branch: egx14_v7.json. That bundle carries 34 of the 49 V7 codes. The other
   // 14 - COMI, ADIB, AMER, EGAS, ELSH, HDBK, ENGC, ARCC, UEGC, ALCN, MCRO, DSCW, CCAP, ELEC - keep their study text in
@@ -37,7 +43,7 @@ export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
     };
     const src = fair ? loadPage(k) : Promise.all([load().then(pick), loadPage(k)]).then(([b, pg]) => merge(b, pg));
     src.then(x => setD(x ? wd(x) : x));
-  }, [k, fair]);
+  }, [k, fair, pgx]);
   if (!isV7(k) || !d) return null;
   const scs: any[] = (d.scenarios || []).filter((n: any) => n.note_ar || n.note2_ar);
   const shared = scs.length > 1 && scs.every((n: any) => n.note_ar === scs[0].note_ar && n.note2_ar === scs[0].note2_ar);
