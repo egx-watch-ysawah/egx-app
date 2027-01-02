@@ -123,12 +123,64 @@ export function periodAr(period?: string, periodArText?: string): string {
   return s.trim();
 }
 
+const AR_MONTHS_ORDER = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+// THE END DATE, AND NOTHING WHEN THERE IS NO DATE. It used to return the string it was given when it found no date, so
+// an ISO period (2026-09-30) reached the card and printed raw: that is the silent ISO fallback main named on
+// 2 January 2027. A bare ISO date is now written out, and a string with no date returns '' so a caller can tell
+// "no date" from "a date it could not read".
+function endDate(period?: string): string {
+  const s = String(period || '').trim();
+  const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (iso) {
+    const mon = AR_MONTHS_ORDER[+iso[2] - 1];
+    return mon ? String(+iso[3]) + ' ' + mon + ' ' + iso[1] : '';
+  }
+  const m = s.match(/(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})/);
+  if (!m) return '';
+  const ar = AR_MON[m[2].slice(0, 3).toLowerCase()];
+  return ar ? m[1] + ' ' + ar + ' ' + m[3] : '';
+}
 export function periodEnd(period?: string): string {
   const s = String(period || '');
-  const m = s.match(/(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})/);
-  if (!m) return s;
-  const ar = AR_MON[m[2].slice(0, 3).toLowerCase()];
-  return ar ? m[1] + ' ' + ar + ' ' + m[3] : m[0];
+  return endDate(s) || s;
+}
+
+// THE PERIOD SENTENCE IS BUILT FROM THE RECORD'S FIELDS, NEVER FROM ITS PROSE (main, 2 January 2027). A record that
+// holds period_ar must print WHICH period the figure is for, not only the date it ended: «30 سبتمبر 2026» reads as a
+// quarter or a half to a reader, and «9 شهور منتهية 30 سبتمبر 2026» does not. The length comes from period_months, else
+// from the length token the period string starts with, else the same token on period_ar - never from the sentence a
+// reader wrote around it, because a paragraph carries the judgement and its counter-example alike (the lesson of
+// basis_of_base, same day). The digits follow the record: an Arabic-Indic period_ar gets Arabic-Indic figures, so the
+// sentence is the record's own claim rather than a new one.
+const MONTH_WORDS: Record<string, number> = { three: 3, six: 6, nine: 9, twelve: 12 };
+export function periodMonths(period?: string, months?: unknown, periodArText?: string): number | null {
+  if (typeof months === 'number' && months > 0 && months <= 12) return months;
+  const head = (x?: string) => String(x || '').trim().toLowerCase().split(/[,;(]/)[0].trim();
+  for (const cand of [head(period), head(periodArText)]) {
+    if (!cand) continue;
+    let m = cand.match(/^(\d{1,2})\s*m\b/);
+    if (m) { const n = +m[1]; if (n > 0 && n <= 12) return n; }
+    m = cand.match(/^(three|six|nine|twelve)\s+months?\b/);
+    if (m) return MONTH_WORDS[m[1]];
+    if (/^h[12]\b/.test(cand)) return 6;
+    // «financial year ended 30 June 2026» is a full year stated in words, and ACAMD carries exactly that: no length
+    // token, so the sentence would have been refused for a record whose period is a year long and says so.
+    if (/^(financial|full|whole)\s+year\b/.test(cand) || /^(annual|year)\b/.test(cand)) return 12;
+    if (/^q[1-4]\b/.test(cand)) return 3;
+    if (/^fy\b/.test(cand)) return 12;
+  }
+  return null;
+}
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+const toArDigits = (s: string) => s.replace(/[0-9]/g, d => AR_DIGITS[+d]);
+export function periodSentence(rec: any): string {
+  const period = typeof rec?.period === 'string' ? rec.period : '';
+  const pa = typeof rec?.period_ar === 'string' ? rec.period_ar : '';
+  const months = periodMonths(period, rec?.period_months, pa);
+  const end = endDate(period) || endDate(pa);
+  if (!months || !end) return '';
+  const arDigits = /[\u0660-\u0669]/.test(pa);
+  return (arDigits ? toArDigits(String(months)) : String(months)) + ' شهور منتهية ' + (arDigits ? toArDigits(end) : end);
 }
 
 // The digits are an isolated left-to-right run inside an Arabic line: without the isolate, «+9.3%» printed as
@@ -336,6 +388,9 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
   const unit = typeof rec.unit === 'string' ? rec.unit : '';
   // the captions name the period end date; the header carries the whole period, in Arabic
   const pend = periodEnd(rec.period);
+  // the whole period in Arabic where the record can produce it; the end date alone where it cannot (and the gate's
+  // test_period_sentence makes that a red rather than something a reader has to notice)
+  const pSentence = periodSentence(rec);
   // the bar's explanation lives in the drawer, not on the face: the drawing carries the numbers, the zero end says
   // where zero is, and the sentence that used to sit under it is here (main, 28 December 2026)
   const barNote = (() => {
@@ -461,7 +516,7 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
               current period as its own comparison and a reader saw a comparison that does not exist. It states the period
               now, and then the absence itself - «مفيش رقم قبل معروض، فمفيش مقارنة» - because a reader does not know what a
               record is and the phrase made a plain absence sound like an internal excuse (main, 29 December 2026). */}
-          {!roceRefused && pend ? <small className="cr-cap">الفترة: {pend}.{priorShown ? ''
+          {!roceRefused && (pSentence || pend) ? <small className="cr-cap" data-period-line={pSentence ? 'sentence' : 'end'}>الفترة: {pSentence || pend}.{priorShown ? ''
             : priorOffFace ? ' مفيش رقم قبل معروض، فمفيش مقارنة.' : ' مفيش رقم قبل مسجل، فمفيش مقارنة.'}</small> : null}
           {ROCE_PILOT.has(String(code || '')) && pilotNote((rec as any).roce_note) ? <small className="cr-cap" data-pilot-note="roce">{pilotNote((rec as any).roce_note)}</small> : null}
           {/* THE BASIS LINE IS ON EVERY CARD (main, 1 January 2027): 100 records carry a basis and 56 do not, and a card
@@ -506,7 +561,6 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
           </div>
           {fcfRefused || fcfPending || fcfAbsent ? null : <Arrow rec={rec} limb="fcf" barNote={barNote} code={code} />}
           {fcfRefused || fcfPending ? null : (pend ? <small className="cr-cap">منتهية {pend}.</small> : null)}
-          {ROCE_PILOT.has(String(code || '')) && txt((rec as any).period_ar) ? <small className="cr-cap" data-pilot-period="fcf">الفترة: {txt((rec as any).period_ar)}.</small> : null}
           {ROCE_PILOT.has(String(code || '')) && pilotNote((rec as any).fcf_note) ? <small className="cr-cap" data-pilot-note="fcf">{pilotNote((rec as any).fcf_note)}</small> : null}
           {fcfRefused || fcfPending || fcfAbsent || !unitAr(unit) ? null : <FcfBar value={fcfValue as number} ocf={fcfPart(fcf,'ocf') as number} capex={fcfPart(fcf,'capex') as number} unit={unit} />}
         </div>

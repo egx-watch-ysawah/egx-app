@@ -194,3 +194,16 @@ statements and says nothing about which set they are.
 On 2 January 2027 this hierarchy closed seven of sixteen records from evidence already in the tree - one consolidated and
 one standalone from quoted headings, five single sets from quoted titles that name no perimeter - and left eight that had
 only a reader's adjective or nothing at all. Those eight need a title page; nothing else will do.
+
+## A check that reads a paragraph for a word will match the word in the explanation
+
+MFPC's `basis_of_base` was a sentence: "average capital employed: ... The closing-only figure is 55,069,076,338."
+`test_basis_of_base` decided the basis by matching `average` or `closing` anywhere in that sentence, so a record that is
+averaged matched both and was read as a closing record whose comparative date was a contradiction. The suite was right
+that something was wrong and wrong about what.
+
+The fix is structural, not a tighter regex: the basis is one word in its own field (`basis_of_base`: `average` |
+`closing`) and the sentence that justifies it lives beside it in `basis_of_base_note`, where nothing machine-reads it.
+A field that a check judges carries the judgement alone; the reason is for the reader. This is the same lesson as an
+annotation not being a quote: judgement in prose is not evidence, and a machine reading prose takes the judgement and
+its counter-example alike.

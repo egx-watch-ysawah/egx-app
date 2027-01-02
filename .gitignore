@@ -4,3 +4,5 @@ node_modules/
 /data.ts
 __pycache__/
 *.pyc
+# scratch written by the mmc job: untracked is one `git add -A` from a committed artifact nobody reads
+scripts/.mmc_full.tmp.json

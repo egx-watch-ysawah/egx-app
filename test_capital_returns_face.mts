@@ -24,7 +24,10 @@ const adci = text({ ...base, prior_off_face: true });
 t('C1 a record with no prior and prior_off_face states the absence itself',
   adci.includes('مفيش رقم قبل معروض، فمفيش مقارنة'), adci.slice(0, 240));
 t('C2 and never calls the current period a comparison', !adci.includes('الفترة المقارنة'), adci.slice(0, 240));
-t('C3 it still states the period the figure is for', adci.includes('الفترة: 30 سبتمبر 2026'), adci.slice(0, 200));
+// C3 CHANGED ON PURPOSE (main, 2 January 2027): the caption prints the whole period where the record can build it,
+// so a reader knows a three-month figure from a nine-month one. This fixture's period is «9M to 30 Sep 2026», and the
+// end date alone read as any length at all. (ADCI on the live site is a three-month interim and prints «٣ شهور».)
+t('C3 it still states the period the figure is for, and now says which period', adci.includes('الفترة: 9 شهور منتهية 30 سبتمبر 2026'), adci.slice(0, 200));
 
 const noprior = text({ ...base });
 t('C4 a record with no prior at all says there is no prior recorded, and no comparison',
