@@ -107,6 +107,12 @@ export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
           numbers whatever the card variant, so it renders here too; the v15Node copy stays where it was for the branch
           that one day takes it. */}
       {d.cash_treatment_ar ? <p className="eg-note">{d.cash_treatment_ar}</p> : null}
+      {/* AND THE PRICE-TO-BOOK SENTENCE HAD THE SAME DOOR (main, 2 January 2027, from MPRC). price_to_book_ar is written
+          only inside v15Node, and v15Node renders only on the `fair` branch, which no mount passes - so MPRC's sentence
+          «السعر حوالي 1.75 مرة القيمة الدفترية 21.7545. السعر حوالي 10.6 مرة ربح السنة (3.5936)» was in the page file
+          and on no page. Same repair as the cash sentence above, and for the same reason: it belongs beside the reviewed
+          numbers whatever the card variant. */}
+      {d.price_to_book_ar ? <p className="eg-note">{d.price_to_book_ar}</p> : null}
     </div>;
   if (fair) return <div className="v7-fair"><div className="v7-fh"><b>السعر التقريبي</b></div><PageFairHero d={d} /><details className="v7-fold"><summary>التفاصيل المكتوبة</summary>{v15Node || bodyNode}</details></div>;
   return <details className="eg-ex v7"><summary>الأرقام المراجَعة ({d.tag_ar})</summary>
