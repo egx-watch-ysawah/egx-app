@@ -621,10 +621,10 @@
   "statement_date": "2026-08-13",
   "statement_source": "https://foudalens.com/disclosures/AMES.CA/financial_statement/2026-08-13_292979_1.pdf",
   "status": "computed",
-  "period_months_source": "unrecorded",
+  "period_months_source": "confirmed by document read",
   "period": "6M to 30 Jun 2026",
   "period_ar": "٦ شهور منتهية ٣٠ يونيو ٢٠٢٦",
-  "period_note": "read 2 January 2027 from the document: page 3 of https://foudalens.com/disclosures/AMES.CA/financial_statement/2026-08-13_292979_1.pdf reads «القوائم المالية الدورية المستقلة المختصرة عن فترة الستة أشهر المنتهية في ٣٠ يونيو ٢٠٢٦», the balance sheet on page 4 is headed «قائمة المركز المالي المستقل المختصرة» with columns ٣٠ يونيو ٢٠٢٦ and ٣١ ديسمبر ٢٠٢٥, and the income statement on page 5 prints a six-month column pair (٢٣٩٬٤٩٧٬٢٨٢ against ٢١٤٬٥٩٣٬٤٦٢) beside a three-month pair. So the period is the six months to 30 June 2026 and the statements are standalone, which is what the record's basis already said. The record carried no period at all, so no end date could be derived from it and the basis suite could not judge the record."
+  "period_note": "read 2 January 2027 from the document: page 3 of https://foudalens.com/disclosures/AMES.CA/financial_statement/2026-08-13_292979_1.pdf reads «القوائم المالية الدورية المستقلة المختصرة عن فترة الستة أشهر المنتهية في ٣٠ يونيو ٢٠٢٦», the balance sheet on page 4 is headed «قائمة المركز المالي المستقل المختصرة» with columns ٣٠ يونيو ٢٠٢٦ and ٣١ ديسمبر ٢٠٢٥, and the income statement on page 5 prints a six-month column pair (٢٣٩٬٤٩٧٬٢٨٢ against ٢١٤٬٥٩٣٬٤٦٢) beside a three-month pair. So the period is the six months to 30 June 2026 and the statements are standalone, which is what the record's basis already said. The record carried no period at all, so no end date could be derived from it and the basis suite could not judge the record. The months were first derived from the record's own period_ar, which already stated the span, and are confirmed by this read: the derivation is the history, the read is the source."
  },
  "AMIA": {
   "basis": "consolidated",
@@ -2375,10 +2375,10 @@
   "statement_date": "2026-11-25",
   "statement_source": "https://foudalens.com/disclosures/GDWA.CA/financial_statement/2026-11-25_298568_3.pdf",
   "status": "computed",
-  "period_months_source": "unrecorded",
+  "period_months_source": "confirmed by document read",
   "period": "9M to 30 Sep 2026",
   "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
-  "period_note": "read 2 January 2027 from the document: the cover of https://foudalens.com/disclosures/GDWA.CA/financial_statement/2026-11-25_298568_3.pdf reads «GADWA FOR INDUSTRIAL DEVELOPMENT COMPANY (S.A.E.) CONSOLIDATED INTERIM FINANCIAL STATEMENTS FOR THE NINE MONTHS ENDED 30 SEPTEMBER 2026 TOGETHER WITH LIMITED REVIEW REPORT», and the contents page repeats «Consolidated Interim Financial Statements For the nine months ended 30 September 2026». So the period is the nine months to 30 September 2026 and the statements are consolidated, which is what the record's basis already said. The record carried no period at all, so no end date could be derived from it and the basis suite could not judge the record."
+  "period_note": "read 2 January 2027 from the document: the cover of https://foudalens.com/disclosures/GDWA.CA/financial_statement/2026-11-25_298568_3.pdf reads «GADWA FOR INDUSTRIAL DEVELOPMENT COMPANY (S.A.E.) CONSOLIDATED INTERIM FINANCIAL STATEMENTS FOR THE NINE MONTHS ENDED 30 SEPTEMBER 2026 TOGETHER WITH LIMITED REVIEW REPORT», and the contents page repeats «Consolidated Interim Financial Statements For the nine months ended 30 September 2026». So the period is the nine months to 30 September 2026 and the statements are consolidated, which is what the record's basis already said. The record carried no period at all, so no end date could be derived from it and the basis suite could not judge the record. The months were first derived from the record's own period_ar, which already stated the span, and are confirmed by this read: the derivation is the history, the read is the source."
  },
  "HRHO": {
   "basis": "consolidated",
