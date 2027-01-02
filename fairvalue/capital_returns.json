@@ -5639,7 +5639,7 @@
   },
   "period": "2026-09-30",
   "period_ar": "9M 2026",
-  "statement_source": "https://foudalens.com/disclosures/MFPC.CA/financial_statement/2026-10-07_295705_1.pdf",
+  "statement_source": "https://foudalens.com/disclosures/MFPC.CA/financial_statement/2026-11-16_297993_1.pdf",
   "statement_date": null,
   "roce": {
    "value": 22.51,
@@ -5653,7 +5653,17 @@
    "ocf": 8971300789,
    "capex": 2803410484
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "statement_source_previous": "https://foudalens.com/disclosures/MFPC.CA/financial_statement/2026-10-07_295705_1.pdf",
+  "citation_state": {
+   "state": "replaced",
+   "checked_at": "2027-01-02",
+   "previous_url": "https://foudalens.com/disclosures/MFPC.CA/financial_statement/2026-10-07_295705_1.pdf",
+   "previous_http": "404 (9-byte \"Not found\")",
+   "new_url": "https://foudalens.com/disclosures/MFPC.CA/financial_statement/2026-11-16_297993_1.pdf",
+   "new_http": "200",
+   "why": "the previous citation returned 404 when checked on 2 January 2027; the live address was already recorded in fairvalue/statement_addresses.json as the mirror of EGX disclosure 297993 published 2026-11-16, so the record now points at it. The reader manifest r3 still carries the old URL and should be re-cut by whoever owns it."
+  }
  },
  "CIRA": {
   "status": "computed",
