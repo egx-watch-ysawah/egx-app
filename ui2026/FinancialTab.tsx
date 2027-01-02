@@ -1,5 +1,6 @@
 import React from 'react';
 import { PairBars, Num, Unavail, pct, Delta, Tip } from './SummaryBits';
+import { UnavailRows } from '../unavailrows';
 import { T, tipFor } from './tips';
 import { useCur } from './StockStatus';
 import './summary.css';
@@ -60,17 +61,7 @@ export function FinancialTab({ p }: { p: any }) {
     {present(BAL).some(x => typeof ft[x] === 'object') && <><div className="sm-sec">الميزانية والنقدية</div><div className="sm-card">{pairBlock(BAL)}</div></>}
     {epsRows.length > 0 && <><div className="sm-sec">{'ربح السهم (' + epsUnit + ')'}</div><div className="sm-card sm-chips">{epsRows.map(x => { const v = ft[x]; return typeof v === 'number' ? <div className="sm-chip" key={x}><small>{LBL[x] || x}</small><Num v={v} /></div> : nums(v).map(q => <div className="sm-chip" key={x + q}><small>{LBL[x] || x} · {PER[q] || q}</small><Num v={v[q]} /></div>); })}<Tip t={T.eps} /></div></>}
     {strs.length > 0 && <div className="sm-card sm-miss">{strs.map(x => <div className="sm-un" key={x}><span>لسه مش موجود</span><p><b>{LBL[x] || x}: </b>{String(ft[x]).replace(/^(?:غير متوفر|لسه مش موجود)[:،]?\s*/, '')}</p></div>)}<Tip t={T.miss} /></div>}
-    {/* THE ABSENCE ROWS HAD NO DOOR ON THIS TAB (main, 2 January 2027). A page carries its own `unavailable` list -
-        the valuation model that is not shown and why, the free float not yet read, the opinions not yet found - and this
-        tab is the one a reader opens on 198 of the 226 pages, because V7Card is skipped when the new card is on. The
-        list was rendered by V7Card only, so on those pages the page said nothing about what it does not show: patch 74
-        removed AIFI's valuation block and the reason for removing it reached nobody. Read both shapes - a row object
-        with item_ar and reason_ar, and a bare string - and print the reason as the data carries it, because some rows
-        say a thing EXISTS (CLHO's statements row) and a hardcoded "not available" label would contradict them. */}
-    {(() => { const rows = (p.unavailable || []).filter((u: any) => u && (typeof u === 'string' ? u.trim() : (u.item_ar || u.reason_ar)));
-      return rows.length ? <><div className="sm-sec">بنود وحالتها</div><div className="sm-card sm-miss">{rows.map((u: any, i: number) => typeof u === 'string'
-        ? <div className="sm-un" key={i}><p>{u}</p></div>
-        : <div className="sm-un" key={i}><span>{String(u.item_ar || '')}</span><p>{String(u.reason_ar || '')}</p></div>)}<Tip t={T.miss} /></div></> : null; })()}
+    <UnavailRows p={p} />
     {p.statements_line_date_ar ? <p className="sm-u2">{p.statements_line_date_ar}</p> : null}
     {p.cash_assets_line_ar ? <p className="sm-u2">• {p.cash_assets_line_ar}</p> : null}
     {p.financial_tab_bills_ar ? <p className="sm-u2">• {p.financial_tab_bills_ar}</p> : null}

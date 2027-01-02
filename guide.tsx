@@ -24,6 +24,7 @@ const f = (v: number) => iso(v >= 1 ? v.toFixed(2) : v.toFixed(3));
 const p1 = (v: number) => iso((v > 0 ? '+' : '') + v.toFixed(1) + '%');
 import { PVN, PAGED, pageOf, loadPilotM, usePage } from './page';
 import { FinTabBlock } from './finblock';
+import { UnavailRows } from './unavailrows';
 const n1 = (n: number) => iso(n.toLocaleString('en-GB', { maximumFractionDigits: PVN() && Math.abs(n) < 1 ? 2 : 1 }));
 const covOld = (t: string) => { const M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']; let best = 0; const re = /(\d{1,2}) (يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر) (\d{4})/g; let m: RegExpExecArray | null; while ((m = re.exec(t || ''))) best = Math.max(best, Date.UTC(+m[3], M.indexOf(m[2]), +m[1])); return best > 0 && (Date.now() - best) / 864e5 > 90; };
 // A card carries a target or opinion if its source or text says so (any source name).
@@ -659,6 +660,10 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, finChip, cha
       {tab === 'f' && !held ? finChip : null}
       {!light && !held && tab === 'f' && WIDE.includes(k) ? finNode : null}
       {tab === 'f' && !held ? (PAGED(k) && pmS && pmS.financial_tab ? <FinancialTab p={pmS} /> : <FinTabBlock k={k} />) : null}
+      {/* THE ABSENCE ROWS, DRAWN BY THE COMPONENT THAT RENDERS EVERY STOCK PAGE (main, 2 January 2027). Not inside
+          FinancialTab and not inside V7Card: those are two branches a page may never take, and the rows were invisible
+          on all 199 pages that carry them because of it. */}
+      {tab === 'f' && !held && pmS ? <UnavailRows p={pmS} /> : null}
       <p className="gd-foot">مش نصيحة استثمار، ومفيش أمر بيع أو شراء.</p>
     </div>
   </section></>;

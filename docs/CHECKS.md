@@ -115,6 +115,20 @@ The rule, and it is a rule about the file rather than about any one check: when 
 beside it, and when a runner can decline, skip or be absent, say what the check does then. A check that only runs when
 everything before it succeeded is a check on the good days.
 
+## A render check is a cache-busted cold load
+
+The build stamp is not enough to tell you which build you are looking at. The stamp is written into the HTML, and the
+app loads its data files once into a module-level cache at boot: a tab that has been open across a deploy keeps the
+previous build's capital_returns.json, result_card.json and page JSON in memory, and the stamp it displays is the one
+from the HTML it loaded with. So a render check taken in an already-open tab is a check of the previous deploy, and it
+looks exactly like a check of this one.
+
+On 2 January 2027 that cost a wrong reading: CLHO's page showed the old ROCE sentence - «مدخلات حسابه مش مسجلة في
+السجل» - after the record had been given both ends, and only a cache-busted cold load showed +16.00% with the متوسط
+marker. The rule: open the page fresh with a cache-busting query, and read the stamp on that load before reading
+anything else. A rule that lives only in prose gets skipped, which is why test_page_unavailable_door.py and the render
+checks below it are written to run against a fresh load rather than against whatever tab is open.
+
 ## Keeping this true
 
 A new workflow gets a row and a class in the same change that adds it. A workflow that cannot go red is either given an
