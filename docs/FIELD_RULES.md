@@ -162,3 +162,17 @@ citation that was copied rather than read.
 And the first hit of a byte-identical check was two 404s: both dead URLs return the same 9-byte "Not found" body, so
 their hashes match. A pair check must establish that both files are files before it compares them, or its first finding
 is an error page wearing another error page's hash.
+
+## A record's own document is not the documents it cites as peers
+
+A filename that appears under two codes is not automatically contamination. A record cites its own statements AND the
+statements of the companies it compares itself with: `rows.MCQE.peers.1.source` is MBSC's filing and
+`rows.MCQE.peers.2.source` is SCEM's, and both are supposed to be other companies' documents.
+
+The test that finds the real fault therefore reads a record's OWN citation - `statement_source`, `source.url` - and asks
+whether the code in the PATH matches the code of the record. Peers, comparisons and prior-period sources are outside
+that population by design.
+
+Two of the three shared filenames in the tree on 2 January 2027 were peers and would have been reported as faults by a
+sweep that could not tell the difference. The third - SIPC's filing cited under OBRI.CA in a reader manifest - was real,
+and it never reached a record because the manifest is not served.
