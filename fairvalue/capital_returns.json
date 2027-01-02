@@ -3883,12 +3883,16 @@
   "statement_source": "https://foudalens.com/disclosures/GBCO.CA/financial_statement/2026-11-15_297669_3.pdf",
   "statement_date": "2026-09-30",
   "roce": {
-   "value": 10.2,
+   "value": 11.08,
    "reason_ar": "",
    "numerator": 5786045,
    "numerator_label_state": "missing",
-   "base": 56473215,
-   "prior": 10.0
+   "base": 52223894,
+   "prior": 10.0,
+   "base_opening": 47974573,
+   "base_closing": 56473215,
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 47,974,573 and closing 56,473,215, the comparative column being this period's own opening date. THE STORED BASE WAS THE CLOSING CAPITAL EMPLOYED ALONE, so the ratio moves to the mean of the two ends. The page settles this independently of any hash: total assets 107,544,872 against 94,287,615, current liabilities 51,071,657 against 46,313,042, equity 36,367,026, non-current liabilities 20,106,189; closing capital employed is 56,473,215 by two routes and the mean is 52,223,894, and 5,786,045 over it is 11.08. THE HASH CHAIN DOES NOT CLOSE ON THIS RECORD: the source block carries 0affb804 and the reader manifest carries 5f851f4b for the same page set, while the figures agree. The mismatch is bookkeeping, it is written here rather than hidden, and which side is wrong is not yet known."
   },
   "fcf": {
    "value": 4707445,

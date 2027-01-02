@@ -44,6 +44,7 @@ function strings(rec: any, path = '', out: [string, string][] = []): [string, st
   return out;
 }
 
+const skips: any[] = [];   // A CHECK THAT SKIPS MUST SAY WHAT IT SKIPPED (main, 2 January 2027), or the skip becomes the next false green
 for (const [code, rec] of Object.entries(cr)) {
   if (!rec || typeof rec !== 'object') continue;
   const fs_ = fields(rec).filter(([p]) => !/\.(value|prior|value_previous)$/.test(p));
@@ -57,7 +58,8 @@ for (const [code, rec] of Object.entries(cr)) {
       // ends their base is the mean of, and a note that prints those ends was being reported as drift against the mean itself -
       // the ends sit within one percent of the mean by construction. Equality with ANY field is the record quoting itself, which is
       // the opposite of drift; only a number that matches no field of the record is a new question.
-      if (fs_.some(([, any_]) => any_ !== 0 && Math.abs(any_) >= 100 && Math.abs(v - any_) <= Math.abs(any_) * 1e-9)) continue;
+      const quoted = fs_.find(([, any_]) => any_ !== 0 && Math.abs(any_) >= 100 && Math.abs(v - any_) <= Math.abs(any_) * 1e-9);
+      if (quoted) { skips.push({ code, noteValue: v, field: quoted[0], fieldValue: quoted[1] }); continue; }
       for (const [fp, fv] of fs_) {
         if (fv === 0 || Math.abs(fv) < 100) continue;
         if (Math.abs(v - fv) <= Math.abs(fv) * 1e-9) continue;           // equal is agreement, not drift
@@ -68,7 +70,8 @@ for (const [code, rec] of Object.entries(cr)) {
   }
 }
 
-console.log('notes scanned: ' + notesScanned + ', drift candidates: ' + hits.length);
+console.log('notes scanned: ' + notesScanned + ', drift candidates: ' + hits.length + ', numbers skipped as the record quoting its own field: ' + skips.length);
+for (const s of skips) console.log('  SKIP ' + s.code + ' note ' + s.noteValue + ' equals field ' + s.field + ' (' + s.fieldValue + ')');
 
 const known = new Map<string, any>();
 for (const e of base.entries || []) known.set(e.code + '|' + e.field + '|' + e.note_value, e);
