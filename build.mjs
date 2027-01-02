@@ -124,6 +124,12 @@ if(fs.existsSync('gold/history.jsonl')){fs.mkdirSync('dist/gold',{recursive:true
 if(fs.existsSync('gold/macro.json')){fs.mkdirSync('dist/gold',{recursive:true});fs.copyFileSync('gold/macro.json','dist/gold/macro.json');}
 if(fs.existsSync('gold/news.json')){fs.mkdirSync('dist/gold',{recursive:true});fs.copyFileSync('gold/news.json','dist/gold/news.json');}
 // Per-stock files that exist, so the app does not request ones that would 404.
+// FOUR LISTS, FOUR POPULATIONS - NAME WHICH ONE YOU ARE QUOTING (main, 2 January 2027). This index is a list of FILES,
+// not a list of companies, and the numbers differ: on 2 January 2027 the served index held idx 89, studies 7, combo 219
+// and store 225, a union of 227 codes, while the store's real code count was 225 (three of its 228 files are reports -
+// price_stamps, session_extend_report, tv_extend_report) and those 225 securities belong to 224 companies, because FAIT
+// (EGP) and FAITA (USD, ISIN EGS60322C012) are two listed securities of Faisal Islamic Bank. Coverage of 225 is
+// securities, 224 is companies, 227 is the union of this index, and 228 was a store file count. See docs/COVERAGE.md.
 { const ls = (d, re) => (fs.existsSync(d) ? fs.readdirSync(d).map(f => (re.exec(f) || [])[1]).filter(Boolean) : []); fs.writeFileSync('dist/files_index.json', JSON.stringify({ idx: ls('idx', /^([A-Z0-9]+)\.json$/).filter(c => c !== 'INDEX'), studies: ls('studies_rest/studies_rest', /^([A-Z0-9]+)\.json$/), combo: ls('.', /^flow_combo_([A-Z0-9]+)\.json$/), store: ls('store', /^([A-Z0-9]+)\.json$/).filter(c => c !== 'MANIFEST') })); }
 // A corrected figure says so on the page it appears on. Driven by fairvalue/mirror_corrections.json and applied to the
 // COPY that is served, never to the source card: a reprice cannot lose it, and the mirror keeps its own record of what
