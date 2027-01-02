@@ -2723,31 +2723,31 @@
   "period_months_source": "unrecorded"
  },
  "ROTO": {
-  "basis": "consolidated",
-  "fcf": {
-   "capex": 11410484,
-   "capex_ar": "إنفاق على أصول ثابتة ١١٬٤١٠٬٤٨٤ (خارج)",
-   "definition_note_ar": "التدفق الحر = التدفقات من التشغيل ١٥٬٦٥٥٬١٣٨ − مدفوعات أصول ثابتة ١١٬٤١٠٬٤٨٤ = +٤٬٢٤٤٬٦٥٤",
-   "ocf": 15655138,
-   "ocf_ar": "كاش التشغيل ١٥٬٦٥٥٬١٣٨",
-   "prior": null,
-   "reason_ar": "",
-   "statement_date": "2026-11-30",
+   "basis": "consolidated",
+   "fcf": {
+    "capex": 13485945,
+    "capex_ar": "إنفاق على أصول ثابتة ١١٬٤١٠٬٤٨٤ + مدفوعات مشروعات تحت التنفيذ ٢٬٠٧٥٬٤٦١ = ١٣٬٤٨٥٬٩٤٥ (خارج)",
+    "definition_note_ar": "التدفق الحر = التدفقات من التشغيل ١٥٬٦٥٥٬١٣٨ − الإنفاق الرأسمالي الواسع ١٣٬٤٨٥٬٩٤٥ = +٢٬١٦٩٬١٩٣. الإنفاق الواسع = أصول ثابتة ١١٬٤١٠٬٤٨٤ + مشروعات تحت التنفيذ ٢٬٠٧٥٬٤٦١، وده التعريف المعلن (أصول ثابتة + مشروعات تحت التنفيذ + غير ملموسة). الرقم اللي كان في السجل ٤٬٢٤٤٬٦٥٤ كان على الأصول الثابتة لوحدها، فكان بيقلل الإنفاق بـ ٢٬٠٧٥٬٤٦١ ويبالغ في التدفق الحر بنفس المبلغ.",
+    "ocf": 15655138,
+    "ocf_ar": "كاش التشغيل ١٥٬٦٥٥٬١٣٨",
+    "prior": null,
+    "reason_ar": "",
+    "statement_date": "2026-09-30",
+    "statement_source": "https://foudalens.com/disclosures/ROTO.CA/financial_statement/2026-11-30_298773_1.pdf",
+    "value": 2169193
+   },
+   "period_months": 9,
+   "read_by": "text layer",
+   "roce": {
+    "prior": null,
+    "reason_ar": "مفيش سطر ربح تشغيلي في القوائم، فالنسبة مش محسوبة",
+    "value": null
+   },
+   "statement_date": "2026-09-30",
    "statement_source": "https://foudalens.com/disclosures/ROTO.CA/financial_statement/2026-11-30_298773_1.pdf",
-   "value": 4244654
+   "status": "fcf_only",
+   "period_months_source": "unrecorded"
   },
-  "period_months": 9,
-  "read_by": "text layer",
-  "roce": {
-   "prior": null,
-   "reason_ar": "مفيش سطر ربح تشغيلي في القوائم، فالنسبة مش محسوبة",
-   "value": null
-  },
-  "statement_date": "2026-11-30",
-  "statement_source": "https://foudalens.com/disclosures/ROTO.CA/financial_statement/2026-11-30_298773_1.pdf",
-  "status": "fcf_only",
-  "period_months_source": "unrecorded"
- },
  "SAUD": {
   "basis": "consolidated",
   "period_months": 9,
