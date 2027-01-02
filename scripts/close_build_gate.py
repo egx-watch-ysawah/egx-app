@@ -63,6 +63,22 @@ def intraday_unsettled(root, session):
     return bool((p.get('session_date') == session and p.get('settled') is not True) or
                 (v.get('session_date') == session and v.get('as_of_close') != session))
 
+def card_date(root):
+    """The session the RESULT CARD was computed for, read from result_card.json - the file a reader actually sees.
+
+    Third question, added 2 January 2027 because two were not enough. On 31 December 2026 the store and the analysis
+    both reached 2026-12-31, the card stayed on 2026-12-30, and the gate declined all four evening runs on 'store
+    already has 2026-12-31 and the analysis is at 2026-12-31'. card_status.json is a STEP's own output (4z3); the card
+    is the thing on screen, and a session whose card was never rebuilt is half-built however many steps agree. Four
+    green runs published nothing, which is the empty green in its purest form.
+    """
+    try:
+        j = json.load(open(os.path.join(root, 'result_card.json')))
+    except Exception:
+        return ''
+    v = j.get('session_date')
+    return v if isinstance(v, str) and len(v) >= 10 else ''
+
 def decide(root, now, trigger=''):
     d = now.date()
     try: hol = set(json.load(open(os.path.join(root, 'egx_holidays.json')))['dates'])
@@ -96,7 +112,17 @@ def decide(root, now, trigger=''):
                 return True, d.isoformat(), ('store and analysis both claim %s, but fairvalue/data_publish.json does not '
                                              'name it checked: no run has blessed this session, so this run is the one '
                                              'that can, not a second build' % top)
-            return False, d.isoformat(), 'store already has %s and the analysis is at %s' % (top, an or 'unknown')
+            # AND THE CARD'S OWN SESSION MUST MATCH THE STORE'S (main, 2 January 2027). Declining on the analysis alone
+            # shut the door on 31 December with the card a session behind: the store and the analysis held 2026-12-31,
+            # the card held 2026-12-30, and every later run declined. A card behind the store reopens the door, and once
+            # it catches up the decline returns, so this is self-limiting and cannot spin.
+            card = card_date(root)
+            if not card or card < top:
+                return True, d.isoformat(), ('store has %s and the analysis has %s, but the card is at %s: the card was '
+                                             'never rebuilt for this session, so this run is that rebuild and not a second '
+                                             'build' % (top, an or 'unknown', card or 'missing'))
+            return False, d.isoformat(), ('nothing to build: store %s, analysis %s, card %s all hold this session'
+                                          % (top, an or 'unknown', card))
         return True, d.isoformat(), (('late catch-up after 21:00 Cairo: ' if late else '') +
                                      'store already has %s but the analysis is at %s: this run is the analysis, not a '
                                      'second build' % (top, an))
