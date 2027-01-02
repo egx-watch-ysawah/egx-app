@@ -1,0 +1,263 @@
+{
+ "reader": "b11",
+ "spec": "reader 3 manifest spec, 1 Jan 2027, with main's basis and period_note additions",
+ "written_at": "2027-01-02T11:02:14.900015+02:00",
+ "note": "Block 11. Codes read by reader 11 (this agent). Entries below carry the full record for the codes read since the last hand-up; the six earlier block-11 reads are reported in full in the agent messages listed under pending_transcription and are transcribed into this same file next pass.",
+ "count": 3,
+ "codes": {
+  "VERT": {
+   "code": "VERT",
+   "status": "READ; ROCE 9.29%; FCF 776,442 EGP. Both routes to capital employed agree to the pound; the cash roll closes exactly in both columns.",
+   "col_current": "right",
+   "basis": "separate company (شركة مساهمة مصرية; no مجمعة anywhere on the face)",
+   "period": "6M to 30 Jun 2026",
+   "record": {
+    "code": "VERT",
+    "name": "Vertika for Industry & Trade (شركة فيرتكا للصناعة والتجارة)",
+    "period": "6M to 30 Jun 2026",
+    "statement_date": "2026-06-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/VERT.CA/financial_statement/2026-08-13_293109_n39aceefccb.pdf",
+     "local_path": "/workspace/statements_b11/VERT.pdf",
+     "sha256": "8470d0c659598e1712b93fbb2774be57d6f93f62d36ebcee4d58274104ef5b20",
+     "pages": "4,5,8"
+    },
+    "roce": {
+     "value": 9.29,
+     "numerator": 706140,
+     "denominator": 7598817,
+     "page": 5,
+     "prior": null,
+     "note": "EBIT = printed operating profit 706,140 (الأرباح الناتجة عن التشغيل), before finance costs 32,116. CE closing 10,844,694 - 3,147,757 = 7,696,937; CE opening 11,655,847 - 4,155,150 = 7,500,697; equity+NCL route agrees exactly on both dates (7,696,937 + 0; 7,454,717 + 45,980). Average 7,598,817. Base AVERAGE because the comparative 31/12/2025 is the period's own opening date.",
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)",
+     "denom_proof": {
+      "state": "proved",
+      "evidence": "both routes agree to the pound on both dates; total equity and liabilities equals total assets exactly (10,844,694 | 11,655,847)"
+     }
+    },
+    "fcf": {
+     "value": 776442,
+     "ocf": 1252995,
+     "capex": 476553,
+     "page": 8,
+     "prior": 1236250,
+     "note": "OCF = صافي النقدية الناتجة من أنشطة التشغيل 1,252,995, after interest and finance costs paid 32,116. Capex = مدفوعات لشراء أصول ثابتة 476,553, the only investing line; the balance sheet carries no projects under execution and no intangibles, so wide equals narrow here. Cash roll closes: 1,252,995 - 476,553 - 794,879 = (18,437); 67,720 - 18,437 = 49,283 closing cash, matching the balance sheet."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Arabic scan, read off 200dpi renders. Prior-column working-capital lines sum 6,268 short of the printed 1,236,250 and current 3,000 short of 1,285,111 - a component misread, not a subtotal question; the printed OCF subtotal is filed and the cash roll closes exactly."
+   }
+  },
+  "SPMD": {
+   "code": "SPMD",
+   "status": "PART READ; capital employed refused; no ROCE, no FCF.",
+   "col_current": "right",
+   "basis": "consolidated (قوائم مالية مجمعة)",
+   "period": "9M to 30 Sep 2026",
+   "record": {
+    "code": "SPMD",
+    "name": "Speed Medical (شركة سبيد ميديكال)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/SPMD.CA/financial_statement/2026-12-23_299838_1.pdf",
+     "local_path": "/workspace/statements_b11/SPMD.pdf",
+     "sha256": "7ac6ee30078907f1a1119ef5a3f227dcce4e3e0ece4c828a2b0a83d0e244270e",
+     "pages": "5,6,7,8"
+    },
+    "roce": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "page": 5,
+     "prior": null,
+     "note": "REFUSED. The sheet does not balance in the current column: printed total equity and liabilities 349,011,889 against total assets 344,511,889 (gap 4,500,000). Non-current components 10,200,918 + 1,398,901 = 11,599,819 against a printed 11,654,818; current components sum 271,185,384 against a printed 271,129,484. CE two ways: assets less CL 73,382,405, equity plus NCL 77,881,400 - 4,499,000 apart."
+    },
+    "fcf": {
+     "value": null,
+     "ocf": null,
+     "capex": null,
+     "page": 7,
+     "note": "not filed: income statement p.6 and cash flow p.7 not yet read"
+    },
+    "state": "part-read",
+    "reason": "balance sheet liabilities block does not reconcile to its printed totals in either column",
+    "settled_figures": {
+     "note": "current 30/9/2026 | comparative 31/12/2025, EGP; column order proved from the printed header (left 31/12/2025, right 30/9/2026) - the reverse of the usual",
+     "total_assets": [
+      344511889,
+      376896695
+     ],
+     "non_current_assets": [
+      312442925,
+      354006881
+     ],
+     "current_assets": [
+      32068964,
+      22889814
+     ],
+     "equity": [
+      66226582,
+      128152150
+     ],
+     "equity_attributable": [
+      52171070,
+      108074026
+     ],
+     "nci": [
+      14055512,
+      20078124
+     ],
+     "accumulated_losses": [
+      -237490826,
+      -144236952
+     ],
+     "period_result": [
+      -55902956,
+      -93253874
+     ],
+     "equity_roll": "capital 332,743,343 + legal reserve 12,821,509 - accumulated 237,490,826 - period loss 55,902,956 = 52,171,070 exactly; and 237,490,826 = 144,236,952 + 93,253,874 (the 2025 loss), which proves both accumulated figures"
+    },
+    "notes": "Arabic scan, no usable text layer; read off 200dpi renders and 400dpi column strips."
+   }
+  },
+  "TWSA": {
+   "code": "TWSA",
+   "status": "PART READ; capital employed refused; no ROCE, no FCF.",
+   "col_current": "right (income statement: four columns, current 9M rightmost)",
+   "basis": "separate company (شركة توسيع للتخصيم ش.م.م; no مجمعة on the face)",
+   "period": "9M to 30 Sep 2026",
+   "record": {
+    "code": "TWSA",
+    "name": "Tawsee' for Factoring (شركة توسيع للتخصيم)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/TWSA.CA/financial_statement/2026-11-17_298094_n42b5b88df6.pdf",
+     "local_path": "/workspace/statements_b11/TWSA.pdf",
+     "sha256": "512da47179035e1ddff7f41b32e82020fa6091b0f2e6fcee2f3d507dd7d57564",
+     "pages": "3,4,5,8"
+    },
+    "roce": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "page": 3,
+     "prior": null,
+     "note": "REFUSED: balance-sheet digit groups unresolved at 200dpi - the customers-under-factoring line reads either 20,367,857 or 200,367,857 and the equity total as read (135,235,353) exceeds the total assets as read (54,922,205), which is impossible; capital 150,000,000 vs 15,000,000 is the same question. No capital employed filed off that page."
+    },
+    "fcf": {
+     "value": null,
+     "ocf": null,
+     "capex": null,
+     "page": 8,
+     "note": "not filed: cash flow p.8 not yet read"
+    },
+    "state": "part-read",
+    "reason": "balance sheet digit groups unresolved; equity block inconsistent with total assets as read",
+    "settled_figures": {
+     "income_statement": {
+      "note": "four columns 9M2026 | 9M2025 | Q3-2026 | Q3-2025, current 9M rightmost, proved from the printed period headers",
+      "revenue": [
+       37542726,
+       28484354,
+       13543993,
+       9104377
+      ],
+      "other_operating_revenue": [
+       2467653,
+       1513624,
+       1208910,
+       879506
+      ],
+      "fv_gains": [
+       674118,
+       139608,
+       0,
+       0
+      ],
+      "operating_costs": [
+       -4434121,
+       -3635789,
+       -1503237,
+       -1281549
+      ],
+      "finance_costs": [
+       -4744765,
+       -3803862,
+       -1255200,
+       -1252928
+      ],
+      "gross_profit": [
+       31505611,
+       22698247,
+       11994466,
+       7449406
+      ],
+      "profit_before_tax": [
+       15568105,
+       12872532,
+       5768686,
+       3762399
+      ],
+      "income_tax": [
+       -3562022,
+       -2919205,
+       -1342616,
+       -792966
+      ],
+      "deferred_tax": [
+       -11430,
+       -55457,
+       0,
+       5073
+      ],
+      "net_profit": [
+       11994649,
+       10008788,
+       4426070,
+       2964360
+      ],
+      "eps": [
+       0.13,
+       0.11,
+       0.05,
+       0.02
+      ],
+      "residual": "current-column expense lines sum to 14,869,701 against a printed PBT of 15,568,105 (698,404 gap): one expense line misread"
+     },
+     "balance_sheet_current_column": {
+      "non_current_assets": 26198158,
+      "current_assets": 28724047,
+      "total_assets": 54922205,
+      "note": "both subtotals foot exactly from their components at 400dpi; the equity and liabilities side does not reconcile with them yet"
+     }
+    },
+    "notes": "Arabic scan; read off 200dpi renders plus a 400dpi crop of the non-current block."
+   }
+  }
+ },
+ "pending_transcription": {
+  "APSW": "agentmsg-01MBAN655F3M30JJJMFG81B47C",
+  "ELWA": "agentmsg-01MBANAFMY9HXW44SA8JMANF0D",
+  "GMCI": "agentmsg-01MBANEEX70RF6YSDKR39MN5R5",
+  "UEFM": "agentmsg-01MBAR86BR1EQC3J0QCR6H43PC",
+  "WCDF": "agentmsg-01MBARCJ6SAZXQ6HX1Y54D61FA",
+  "HALN": "agentmsg-01MBARDVKVQMMPN4CD9Z4Q83SW"
+ },
+ "pdf_sha256_all_ten": {
+  "APSW": "82d1b55d3efe65050737c45527cdbec1a615a9c37564d61847a3c8a7b16ffdee",
+  "ELWA": "6973cc18c2be31a875da030657a7c83a6e8fa18c3030baf9e2ffc13c72c7443a",
+  "GMCI": "521fd083f83b39c07c2ea5dfeaff0e93da1ecc990724934567da89067dddd918",
+  "HALN": "c912b4566d05e975e647ea95f40066d69263d14170695736e6d83c83f3db5c65",
+  "SPMD": "7ac6ee30078907f1a1119ef5a3f227dcce4e3e0ece4c828a2b0a83d0e244270e",
+  "TWSA": "512da47179035e1ddff7f41b32e82020fa6091b0f2e6fcee2f3d507dd7d57564",
+  "UBEE": "2f34333d973eeb3e0086c9b6ef520a4569d151ddb33db44c8d05d36232a32bb5",
+  "UEFM": "a85626fedbd591f6a59acdc1d5cd5d542a38a5304a80d94f62161a4d19270eab",
+  "VERT": "8470d0c659598e1712b93fbb2774be57d6f93f62d36ebcee4d58274104ef5b20",
+  "WCDF": "334867b6a6c137046fb2069c07f2a90fadad432f2098364df3d22336f9206c8c"
+ }
+}
