@@ -48,6 +48,38 @@ def period_end(per):
     return m.group(1) if m else None
 
 
+# A QUOTE AND A NOTE ABOUT THE BASIS ARE TWO THINGS SHARING ONE FIELD, AND THE FIELD'S NAME SAYS QUOTE (main, 2 January
+# 2027). Seven records carried a sentence in `quote` that cites itself - "The record rests on the consolidated set; the
+# document's own heading or the record's notes say so." - which reads as evidence in the record and can be checked by
+# nobody. Refusing the exact strings would catch those seven and miss the eighth variant somebody writes next month, so
+# this refuses the shape: a quote carries a figure, names a document, or names a party. A sentence that only describes
+# where the basis came from is a note.
+SELF_REFERENTIAL = (
+    "the record rests on", "the document's own", "say so", "the record's notes say", "the record's own words",
+    "or the record", "the document or the record",
+)
+DOCUMENT_WORDS = (
+    "income statement", "balance sheet", "statement of financial position", "statement of changes", "cash flow",
+    "financial statements", "appendix", "annual report", "quarterly", "interim",
+    "قائمة الدخل", "الميزانية", "المركز المالي", "التدفقات النقدية", "قوائم", "القوائم", "إفصاح", "تقرير", "بيان",
+)
+NOT_A_NAME = {"The", "A", "An", "This", "It", "In", "On", "For", "And", "Or", "If", "No", "Both", "Each", "All"}
+
+
+def is_quote(q):
+    """Whether this text is a line somebody could find on a page, rather than a sentence about where it came from."""
+    s = str(q or '').strip()
+    low = s.lower()
+    if any(t in low for t in SELF_REFERENTIAL):
+        return False
+    if re.search(r'[0-9\u0660-\u0669]', s):
+        return True
+    if any(w in low for w in DOCUMENT_WORDS):
+        return True
+    named = [w for w in re.findall(r"[A-Z][A-Za-z'&-]+", s) if w not in NOT_A_NAME]
+    return len(named) >= 2
+
+
 fails = 0
 
 
@@ -316,8 +348,63 @@ def main():
     report(not s_bad, 'every statement date is the end of the period its record states',
            json.dumps(s_bad, ensure_ascii=False)[:600])
 
+    # THE FIELD NAMED quote HOLDS A QUOTE (main, 2 January 2027). Every quote a record carries - Arabic or Latin, found on
+    # the page or accepted from a reader's note - must be a line somebody could find. Seven records carried a
+    # self-referential sentence instead; the gate now names them, because a red gate over seven named records is a better
+    # state than seven records quietly claiming evidence. The population is printed so the number is countable.
+    notes_as_quotes = []
+    pt_cache = {}
+    for code, rec in sorted(cr.items()):
+        if not isinstance(rec, dict):
+            continue
+        src = rec.get('source') if isinstance(rec.get('source'), dict) else {}
+        bs = src.get('basis_source') or rec.get('basis_source')
+        if not isinstance(bs, dict):
+            continue
+        quotes = []
+        for f in ('quote', 'quotes'):
+            q = bs.get(f)
+            if isinstance(q, str):
+                quotes.append(q)
+            elif isinstance(q, list):
+                quotes.extend(x for x in q if isinstance(x, str))
+        names_doc = bool(bs.get('statement_url') or bs.get('document'))
+        for q in quotes:
+            if not q.strip() or is_quote(q):
+                continue
+            # a note about where the basis came from is not a quote even when the record names its document: the fault is
+            # the sentence, not the missing source
+            if any(t in q.lower() for t in SELF_REFERENTIAL):
+                notes_as_quotes.append((code, str(bs.get('field') or ''), q.strip()[:70]))
+                continue
+            # anything else that names its document is checkable by opening it, whatever shape the line has
+            if names_doc:
+                continue
+            # a line found verbatim on the page is a quote whatever shape it has - AMPI's heading is the company's own
+            # name, which carries no figure and no document word and is still exactly what the statement prints
+            texts = pt_cache.get(code)
+            if texts is None:
+                texts = pt_cache[code] = page_texts(code)
+            if any(q.strip() in t for t in texts):
+                continue
+            notes_as_quotes.append((code, str(bs.get('field') or ''), q.strip()[:70]))
+    shape_controls = [
+        ('The basis came from the consolidated set the auditor signed.', False),
+        ('The record rests on the standalone set; the notes say so.', False),
+        ('The basis was read from the numbers the auditor signed.', False),
+        ('APPENDIX 1: CONSOLIDATED INCOME STATEMENT', True),
+        ('قائمة الدخل المجمعة للسنة المنتهية في 31 ديسمبر 2025', True),
+        ('Statement of financial position, page 7', True),
+    ]
+    bad_shape = [(q, want) for q, want in shape_controls if is_quote(q) != want]
+    report(not bad_shape, 'the shape rule separates a quote from a note on lines it has never seen',
+           json.dumps(bad_shape, ensure_ascii=False)[:400])
+    report(not notes_as_quotes, 'every text in a quote field is a line somebody could find, not a note about the basis',
+           json.dumps(notes_as_quotes, ensure_ascii=False)[:800])
+
     report(not bad, 'every stated basis quotes a line that can be found', json.dumps(bad, ensure_ascii=False)[:600])
     report(not no_basis, 'a basis read from a page is a basis the record carries', ','.join(no_basis))
+    print('  QUOTE FIELDS: %d hold a note about the basis instead of a quote' % len(notes_as_quotes))
     print('  STATEMENT DATE: %d equal their period end, %d carry no period to compare against' % (s_checked, s_unchecked))
     print('  PERIOD: %d agree with the page, %d settled from the document and the page owed, %d open (a reader\'s work), '
           '%d unverified (no length on one side or several on one side)' % (p_ok, p_settled, p_open, p_unv))
