@@ -94,6 +94,46 @@ try {
   // scripts/card_band_identity_check.py and by the row-versus-card count.
   console.log('ranges_slim: regenerated from the card, bands agree with the card on ' + Object.keys(_S).length + ' rows (this proves the served file matches the card, NOT that ranges.json does)');
 }
+
+// EVERY PERIOD KEY A PAGE USES IS LABELLED, OR THE BUILD NAMES THE PAGE (main, 2 January 2027). ui2026/FinancialTab.tsx
+// labels a period through a hand-maintained map of 21 entries and falls back to printing the key itself (`PER[q] || q`),
+// so a page written under a new fiscal convention prints FY_6_2026 to a reader and nothing in the build says so. This
+// does not fail the build: it names the keys and the pages, because the list is the finding and the fixes come from it.
+// If the map cannot be parsed the build refuses - a guard that cannot read what it checks must not report success.
+try {
+  const _ftSrc = fs.readFileSync('ui2026/FinancialTab.tsx', 'utf8');
+  const _perM = _ftSrc.match(/const PER: Record<string, string> = \{([\s\S]*?)\};/);
+  if (!_perM) throw new Error('the period label map could not be read out of ui2026/FinancialTab.tsx, so nothing was checked');
+  const _PER = new Set([..._perM[1].matchAll(/'([^']+)'\s*:\s*'/g)].map(m => m[1]));
+  const _rows = ['revenue','net_activity_revenue','gross','operating','pretax','net_profit','parent_profit','equity','equity_parent','cash','operating_cash_flow'];
+  const _pdir = 'studies_rest/studies_rest/pages';
+  const _MARGIN = new Set(['gross', 'pretax', 'parent_profit']); // the rows that print a period label unconditionally
+  const _used = new Map(); const _unlabelled = new Map(); const _prints = new Map();
+  for (const f of (fs.existsSync(_pdir) ? fs.readdirSync(_pdir) : [])) {
+    if (!f.endsWith('.json')) continue;
+    let doc; try { doc = JSON.parse(fs.readFileSync(_pdir + '/' + f, 'utf8')); } catch (e) { continue; }
+    for (const [code, s] of Object.entries(doc.stocks || {})) {
+      const ft = s && s.financial_tab; if (!ft) continue;
+      for (const r of _rows) {
+        const v = ft[r]; if (!v || typeof v !== 'object') continue;
+        for (const [k, x] of Object.entries(v)) {
+          if (typeof x !== 'number') continue;
+          _used.set(k, (_used.get(k) || 0) + 1);
+          if (!_PER.has(k)) {
+            if (!_unlabelled.has(k)) _unlabelled.set(k, new Set());
+            _unlabelled.get(k).add(code);
+            // whether the reader actually sees it: the margin rows print `PER[q] || q` for every period, and a row with a
+            // single period prints it under the figure. A two-period row does not print the key at all.
+            if (_MARGIN.has(r) || Object.values(v).filter(x => typeof x === 'number').length < 2) _prints.set(k, (_prints.get(k) || 0) + 1);
+          }
+        }
+      }
+    }
+  }
+  const _k = [..._unlabelled.keys()];
+  if (!_k.length) console.log('period labels: every one of the ' + _used.size + ' period keys in use has a label');
+  else console.log('period labels: ' + _k.length + ' of ' + _used.size + ' period keys in use have NO label, so the card prints the machine key - ' + _k.map(k => k + ' (' + _unlabelled.get(k).size + (_unlabelled.get(k).size === 1 ? ' page: ' : ' pages: ') + [..._unlabelled.get(k)].slice(0, 4).join(' ') + (_unlabelled.get(k).size > 4 ? ' …' : '') + '; printed on ' + (_prints.get(k) || 0) + ' row' + ((_prints.get(k) || 0) === 1 ? '' : 's') + ')').join('; '));
+} catch (e) { throw new Error('period label guard: ' + e.message); }
 if(fs.existsSync('idx'))fs.cpSync('idx','dist/idx',{recursive:true}); if(fs.existsSync('store'))fs.cpSync('store','dist/store',{recursive:true}); for(const f of ['ui_inputs.json','card_templates.json','card_templates_refusal.json','market_multiple_cards.json','ranges_slim.json','card_status.json','short_sellable.json','capital_returns.json','verdicts.json','peer_pull_status.json','signals_reference.json'])if(fs.existsSync('fairvalue/'+f)){fs.mkdirSync('dist/fairvalue',{recursive:true});fs.copyFileSync('fairvalue/'+f,'dist/fairvalue/'+f);} if(fs.existsSync('fundamentals.json'))fs.copyFileSync('fundamentals.json','dist/fundamentals.json'); if(fs.existsSync('fundamentals_rest.json'))fs.copyFileSync('fundamentals_rest.json','dist/fundamentals_rest.json'); if(fs.existsSync('studies_rest'))fs.cpSync('studies_rest','dist/studies_rest',{recursive:true});
 // card_templates split for the page: index.json (shared grammar and slots) plus rows/<CODE>.json (one card's row), byte-exact from the monolith the engineer ships.
 try { const { emitSplit } = await import('./scripts/split_card_templates.mjs'); const sp = emitSplit('fairvalue/card_templates.json', 'dist/fairvalue/card_templates'); console.log('card_templates split: ' + sp.codes + ' rows · index ' + sp.indexBytes + ' B · rows ' + sp.rowBytes + ' B'); } catch (e) { console.warn('WARNING: card_templates split not emitted: ' + e.message); }
