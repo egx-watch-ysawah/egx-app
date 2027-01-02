@@ -309,6 +309,10 @@ def suite_target(cmd, name, root):
 # checks protected nothing in the meantime. The budget stays as it is - shortening it would turn a real hang into a pass.
 # What is added is a stall watchdog: a suite that prints nothing at all for STALL_SECONDS is hung, not slow, so it is
 # killed and named. Every suite in this gate prints as it goes, so silence is the signal.
+#
+# THE WINDOW IS A JUDGEMENT, NOT A MEASUREMENT (main, 2 January 2027): 90 seconds of silence means "hung" because every
+# suite here prints as it works, not because 90 was measured against anything. A suite that legitimately needs to be
+# silent for longer must print a progress line - the next person changes the suite, not the window.
 STALL_SECONDS = float(os.environ.get('GATE_STALL_SECONDS') or 90)
 
 
