@@ -303,10 +303,49 @@ def suite_target(cmd, name, root):
     return cmd + [name + '.mts']
 
 
+# A SUITE THAT SAYS NOTHING IS NOT A SUITE THAT IS THINKING (main, 2 January 2027). Two suites never returned in one box:
+# test_portfolio_privacy and test_engine_date_guard each sat out their whole 600-second budget having executed a single
+# assertion and printed nothing, so a full run cost 1,200 seconds before the gate could report anything, and those two
+# checks protected nothing in the meantime. The budget stays as it is - shortening it would turn a real hang into a pass.
+# What is added is a stall watchdog: a suite that prints nothing at all for STALL_SECONDS is hung, not slow, so it is
+# killed and named. Every suite in this gate prints as it goes, so silence is the signal.
+STALL_SECONDS = float(os.environ.get('GATE_STALL_SECONDS') or 90)
+
+
 def run_suite(cmd, name, root, timeout):
-    proc = subprocess.run(suite_target(cmd, name, root), cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                          text=True, timeout=timeout)
-    out = proc.stdout or ''
+    import threading
+    import time as _time
+    argv = suite_target(cmd, name, root)
+    proc = subprocess.Popen(argv, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    lines, last, stalled = [], _time.time(), False
+
+    def reader():
+        nonlocal last
+        try:
+            for line in proc.stdout:
+                lines.append(line)
+                last = _time.time()
+        except Exception:
+            pass
+
+    th = threading.Thread(target=reader, daemon=True)
+    th.start()
+    deadline = _time.time() + timeout
+    while True:
+        if proc.poll() is not None:
+            break
+        now = _time.time()
+        if now - last > STALL_SECONDS:
+            stalled = True
+            silent = round(now - last)
+            proc.kill()
+            break
+        if now > deadline:
+            proc.kill()
+            raise subprocess.TimeoutExpired(argv, timeout)
+        _time.sleep(0.2)
+    th.join(2.0)
+    out = ''.join(lines)
     counts = {'PASS': 0, 'FAIL': 0, 'SKIP': 0}
     fails = []
     for line in out.splitlines():
@@ -335,7 +374,8 @@ def run_suite(cmd, name, root, timeout):
         assertions = ran
     else:
         assertions = token_assertions
-    return {'suite': name, 'rc': proc.returncode, 'pass': counts['PASS'], 'fail': counts['FAIL'],
+    return {'suite': name, 'rc': proc.returncode, 'stall': stalled, 'silent': silent if stalled else 0,
+            'pass': counts['PASS'], 'fail': counts['FAIL'],
             'skip': counts['SKIP'], 'assertions': assertions, 'fails': fails, 'output': out}
 
 
@@ -358,7 +398,7 @@ def main():
     cmd, how = runner(root)
     fixture(root)
 
-    results, hollow, red, broken = [], [], [], []
+    results, hollow, red, broken, stalled_runs = [], [], [], [], []
     for name in suites:
         try:
             r = run_suite(cmd, name, root, args.timeout)
@@ -370,7 +410,11 @@ def main():
         # four suites and a loop with an empty body looked green for nine days. The two shapes are named apart, because
         # whoever reads the log in a hurry needs to know whether the suite was hollow or whether it fell over before it
         # could run: the first is a test that stopped testing, the second is usually the environment.
-        if r['assertions'] == 0:
+        # STALL FIRST: a killed suite has no exit code and may have lost its buffered output, so the empty-assertion
+        # branches would report it as hollow or crashed and the reason - silence - would be lost.
+        if r.get('stall'):
+            stalled_runs.append(r)
+        elif r['assertions'] == 0:
             if r['rc'] in (0,):
                 hollow.append(r)
             else:
@@ -380,7 +424,9 @@ def main():
 
     lines = ['| suite | exit | pass | fail | skip | assertions | verdict |', '| --- | --- | --- | --- | --- | --- | --- |']
     for r in results:
-        if r['assertions'] == 0:
+        if r.get('stall'):
+            verdict = 'STALLED'
+        elif r['assertions'] == 0:
             verdict = 'ASSERTED NOTHING' if r['rc'] in (0,) else 'CRASHED'
         elif r['fail'] or r['rc'] not in (0,):
             verdict = 'RED'
@@ -402,6 +448,10 @@ def main():
     for r in broken:
         print('CRASHED: %s exited %s before executing a single assertion (%s). The suite did not run, so it is not a '
               'pass: the build fails here so a crashed suite is never counted as green.' % (r['suite'], r['rc'], cause(r)))
+    for r in stalled_runs:
+        print('STALLED: %s printed nothing for %d second(s) and was killed before its %ds budget. A suite that says nothing '
+              'is hung, not slow, and it has been protecting nothing: it executed %d assertion(s) and named none of them.'
+              % (r['suite'], r['silent'], args.timeout, r['assertions']))
     for r in red:
         print('RED: %s exited %s with %d failing assertion(s)' % (r['suite'], r['rc'], r['fail']))
         for f in r['fails'][:5]:
@@ -452,8 +502,13 @@ def main():
     if os.environ.get('CARD_TESTS_JSON'):
         with open(os.environ['CARD_TESTS_JSON'], 'w', encoding='utf-8') as fh:
             json.dump(report, fh, indent=1)
-    print(json.dumps({'hollow': report['hollow'], 'crashed': report['crashed'], 'red': report['red'], 'assertions': total}))
+    print(json.dumps({'hollow': report['hollow'], 'crashed': report['crashed'], 'red': report['red'],
+                      'stalled': [r['suite'] for r in stalled_runs], 'assertions': total}))
 
+    if stalled_runs:
+        print('FAILED: %d suite(s) stalled with no output and were killed by name (%s). A hang is not a pass and it is not '
+              'a slow run either.' % (len(stalled_runs), ', '.join(r['suite'] for r in stalled_runs)))
+        return 1
     if hollow or broken:
         print('FAILED: %d suite(s) executed no assertion (%d hollow, %d crashed). An empty run is not a pass.'
               % (len(hollow) + len(broken), len(hollow), len(broken)))
