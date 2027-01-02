@@ -687,6 +687,38 @@ def main():
     # only what the file contains afterwards is evidence. So: any computed change writes, and the file is then re-read and
     # compared with what the run says it did, and a disagreement between the two fails the run.
     intended = len(created) + len(filled_list) + len(withdrawn) + len(corrected) + len(repaired)
+    # THE MEAN RULE IS THE WRITER'S, NOT THE READER'S (main, 2 January 2027). The reader's denominator is the closing
+    # column on most filings, so writing it straight onto a record moved bases that were already the mean back to the
+    # closing figure - JUFO went from 11,309,734,751 (the mean of its own two recorded ends) to 12,378,837,344 and its
+    # printed ROCE from 31.98 to 29.2, caught by the card gate rather than by a reader. A record that carries both ends
+    # and says its base is the average must have the mean as its base; where the writer disagrees with that, the writer
+    # is wrong. Only records that already declare the mean are touched, so this changes no record's convention.
+    mean_fixed = []
+    for _code, _rec in (cr or {}).items():
+        if not isinstance(_rec, dict):
+            continue
+        _ro = _rec.get('roce') if isinstance(_rec.get('roce'), dict) else None
+        if not _ro:
+            continue
+        _o, _c, _b = _ro.get('base_opening'), _ro.get('base_closing'), _ro.get('base')
+        if not all(isinstance(x, (int, float)) for x in (_o, _c, _b)):
+            continue
+        if str(_ro.get('basis_of_base') or '').lower() != 'average':
+            continue
+        _m = (_o + _c) / 2
+        if abs(_b - _m) <= 0.51:
+            continue
+        _ro['base_previous'] = _b
+        _ro['base'] = _m
+        _num = _ro.get('numerator')
+        if isinstance(_num, (int, float)):
+            _ro['value_previous'] = _ro.get('value')
+            _ro['value'] = round(_num / _m * 100, 2)
+        mean_fixed.append({'code': _code, 'old_base': _b, 'new_base': _m})
+    if mean_fixed:
+        print('capital_returns_join: %d record(s) declared the mean and did not carry it - the base is the mean of the two recorded ends: %s'
+              % (len(mean_fixed), ', '.join('%s %.2f->%.2f' % (x['code'], x['old_base'], x['new_base']) for x in mean_fixed[:8])))
+
     written_ok = True
     if not a.dry_run and intended:
         with open(cr_path, 'w', encoding='utf-8') as f:
