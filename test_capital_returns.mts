@@ -198,7 +198,18 @@ const REC_ETRS = { code: 'ETRS', unit: 'EGP', period: '9M to 30 Sep 2026',
   roce: { value: 13.0, prior: null }, fcf: { value: null, reason_ar: 'التدفق الحر لسه مش محسوب' } };
 const _etrsCard = _card(REC_ETRS);
 t('the card renders a null-with-a-reason FCF as pending, not as a blank', rowOf(_etrsCard, 'fcf').includes('data-pending="1"') && !rowOf(_etrsCard, 'fcf').includes('cr-chip'), rowOf(_etrsCard, 'fcf'));
-t('the card that carries a headline renders the block', _with.includes('data-capital-returns') && _with.includes('cr-chip'), _with.slice(0, 300));
+t('a card carrying a record renders the capital block', _with.includes('data-capital-returns') && _with.includes('cr-chip'), _with.slice(0, 300));
+// THE HEADLINE IS NOT WHAT THE CASE ABOVE VARIES (main, 2 January 2027). Publisher 4 emptied CARD_ADCI.headline_ar and
+// the suite stayed green, so that case discriminates on the record, not on the headline - its old name claimed a
+// comparison it never made, which is the same fault as a commit title that does not match its code. This pair varies the
+// headline and nothing else, and states the answer rather than assuming it: the block renders either way, because a
+// block that vanished with a field a card may not carry would be a block drawn by luck.
+const CARD_NO_HEAD = { ...CARD_ADCI, headline_ar: '' };
+const _noHead = renderToStaticMarkup(React.createElement(Final6 as any,
+  { d: CARD_NO_HEAD, price: 209.3, pdt: '2026-12-27', capRec: REC_ADCI, style: null, head: null, foot: null }));
+t('the capital block renders whether or not the card carries a headline',
+  _with.includes('data-capital-returns') && _noHead.includes('data-capital-returns'),
+  { withHeadline: _with.includes('data-capital-returns'), withoutHeadline: _noHead.includes('data-capital-returns') });
 t('a card with no record still draws nothing - no element, no empty chip', !_without.includes('data-capital-returns') && !_without.includes('cr-chip'));
 // THE REFACTOR GUARD: the hook has to stay above every early return in PBCard, or the block disappears again and every
 // other case in this file still passes.
