@@ -2947,7 +2947,11 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+  },
+  "basis": "standalone",
+  "basis_source": "statement title as recorded by the reader, quoted in basis_note",
+  "basis_note": "read from the document's own page headings as recorded by the reader: «p5 separate statement of income» (read137_shard1). The income statement names the separate set, which is the standalone perimeter.",
+  "basis_set_at": "2027-01-02"
  },
  "INFI": {
   "status": "computed",
@@ -3278,7 +3282,11 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+  },
+  "basis": "single set",
+  "basis_source": "statement title as recorded by the reader, quoted in basis_note",
+  "basis_note": "the filing names no perimeter: the title reads «Statement of financial position as at 30 September, 2026» with no consolidated or standalone wording, and the notes sentence states none either (statement_reader_manifest_r3).",
+  "basis_set_at": "2027-01-02"
  },
  "UNIT": {
   "status": "computed",
@@ -4239,7 +4247,11 @@
    "capex": 0
   },
   "unit": "EGP",
-  "ratio_precision": 2
+  "ratio_precision": 2,
+  "basis": "single set",
+  "basis_source": "statement title as recorded by the reader, quoted in basis_note",
+  "basis_note": "the filing names no perimeter: the p.6 title reads «قائمة المركز المالي في ٢٠٢٦/٩/٣٠» with no المجمعة or المستقلة, and the notes sentence states none either (statement_reader_manifest_r3). Recorded as one set with no perimeter named, not as a perimeter that was chosen.",
+  "basis_set_at": "2027-01-02"
  },
  "ENGC": {
   "status": "computed",
@@ -4343,7 +4355,11 @@
    "ocf": 767352,
    "capex": 15850150
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "basis": "single set",
+  "basis_source": "statement title as recorded by the reader, quoted in basis_note",
+  "basis_note": "the filing names no perimeter: the title reads «قائمة المركز المالي في ٣٠ سبتمبر ٢٠٢٦» with no المجمعة or المستقلة, and the notes sentence states none either (statement_reader_manifest_r3).",
+  "basis_set_at": "2027-01-02"
  },
  "GGCC": {
   "status": "computed",
@@ -5375,7 +5391,11 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "basis": "consolidated",
+  "basis_source": "statement title as recorded by the reader, quoted in basis_note",
+  "basis_note": "read from the document's own page headings as recorded by the reader: «p5 consolidated statement of financial position, p6 consolidated statement of income, p7 consolidated statement of comprehensive income, p9 consolidated statement of cash flows» (read137_shard1). Every statement page names the consolidated set.",
+  "basis_set_at": "2027-01-02"
  },
  "RKAZ": {
   "status": "computed",
@@ -5409,7 +5429,11 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "basis": "single set",
+  "basis_source": "statement title as recorded by the reader, quoted in basis_note",
+  "basis_note": "the filing names no perimeter: the pages are headed «قائمة المركز المالي» and «قائمة الدخل» with no consolidated or separate qualifier, and no non-controlling interest line appears (read137_shard1). Recorded as one set with no perimeter named.",
+  "basis_set_at": "2027-01-02"
  },
  "RREI": {
   "status": "computed",
@@ -5484,7 +5508,11 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "basis": "single set",
+  "basis_source": "statement title as recorded by the reader, quoted in basis_note",
+  "basis_note": "the filing names no perimeter: the title page and every page heading read «القوائم المالية الدورية عن الفترة المالية المنتهية في 30 سبتمبر 2026» with no المجمعة or المستقلة (read137_shard1).",
+  "basis_set_at": "2027-01-02"
  },
  "SCFM": {
   "status": "computed",
