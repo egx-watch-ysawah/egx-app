@@ -282,3 +282,23 @@ value, because a component and a whole are drawn from the same document and the 
 field by its ends - the opening, the closing, the arithmetic between them - and let a reader who wants the components go
 to the statement. A note that names a component buys a shorter sentence and pays for it with a refusal that will look
 like a data fault on a record that is correct.
+
+## A total is identified by its label and by the identity it closes, never by its position at the foot of a page
+
+Found on 2 January 2027, cutting patch 78, after a live record had carried the opposite claim for an evening.
+
+AFMC's balance sheet runs across three pages of the file, not one: page 5 is the assets, page 6 continues with equity and
+non-current liabilities, page 7 carries current liabilities and the grand total. The foot of page 5 prints 470,705 and
+468,745 on a row with no label, one row below the row labelled «اجمالي الاصول» printing 335,285 and 330,870. That
+unlabelled row was read as the grand total, and three identities were built on it, each of which then appeared to show a
+total computed over the wrong range. The grand total is 470,705 and 468,745 - it is the figure on that row - and the
+statement closes both ways on both columns once the label on page 7 is read.
+
+**THE RULE.** A row at the foot of a page can be a grand total, a carried-forward, a subtotal of a two-up scan, or a row
+whose label never printed. Identify it by its label and by the identity it closes, and when a row carries no label, treat
+the absence as a reason to keep reading rather than as permission to name it.
+
+**AND WHEN THREE IDENTITIES AGREE, CHECK WHETHER THEY SHARE A PREMISE INSTEAD OF COUNTING THEM AS THREE WITNESSES.**
+All three identities here rested on the same misread row, so they agreed with each other and none of them tested the
+thing that was wrong. Agreement between checks is evidence only when the checks do not stand on the same assumption;
+three identities sharing one premise are one measurement repeated three times.
