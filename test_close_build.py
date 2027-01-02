@@ -95,7 +95,23 @@ w('store/manifest.json', {'rows': [{'code': 'AAA', 'status': 'ok', 'as_of': '202
 # an unblessed marker must do instead.
 os.makedirs(d + '/fairvalue', exist_ok=True)
 w('fairvalue/data_publish.json', {'checked': True, 'session': '2026-12-01'})
+# THE THIRD QUESTION, AND IT IS THE ONE THAT COST THE NIGHT OF 31 DECEMBER 2026 (2 January 2027). The store and the
+# analysis can both hold the session while the CARD is a session behind: that night the store and card_status both said
+# 2026-12-31, result_card.json said 2026-12-30, and all four evening runs declined on the two questions that agreed -
+# four green runs that published nothing. The gate now asks the card too, so every case that asserts a second run is
+# refused carries the card on the session, and the two cases below it say what a card behind the store, and a card that
+# is not there at all, must do instead.
+w('result_card.json', {'session_date': '2026-12-01'})
 t('G5 store already has the day: no second run', G.decide(d, now('2026-12-01T18:05:00'))[0] is False)
+w('result_card.json', {'session_date': '2026-11-30'})
+_g5b = G.decide(d, now('2026-12-01T18:05:00'))
+t('G5b the store and the analysis hold the day but the card is behind it: this run is that rebuild',
+  _g5b[0] is True and 'card is at 2026-11-30' in _g5b[2], _g5b)
+os.remove(d + '/result_card.json')
+_g5c = G.decide(d, now('2026-12-01T18:05:00'))
+t('G5c no card at all is not a card that matches: this run is the rebuild',
+  _g5c[0] is True and 'missing' in _g5c[2], _g5c)
+w('result_card.json', {'session_date': '2026-12-01'})
 # THE SECOND QUESTION (22 December 2026). The store can hold the session while the analysis does not: that night the
 # store committed 2026-12-22 in step 2b, the run died at the card tests, and every later run declined on 'store already
 # has 2026-12-22', so 7b could never run. The guard keeps its job - nothing is appended twice - and says which of the two
@@ -354,7 +370,11 @@ def _pilot(r): return json.loads(subprocess.run([sys.executable, 'scripts/pilot_
 def _tree_hash(r): return {os.path.relpath(os.path.join(a, f), r): _sha(os.path.join(a, f)) for a, _, fs in os.walk(r) for f in fs if '__pycache__' not in a and not a.endswith('scripts')}
 r1 = _pilot_tree(); h0 = _tree_hash(r1); r0 = json.load(open(r1 + '/fairvalue/ranges.json'))['rows']; o1 = json.loads(subprocess.run([sys.executable, 'scripts/pilot_peer_reprice.py', r1, '--dry'], capture_output=True, text=True, check=True, cwd=r1).stdout); _pilot(r1); h1 = _tree_hash(r1)
 changed = sorted(k for k in h1 if h0.get(k) != h1[k])
-t('PP1 reprice touches only the shared fairvalue tables, the frozen factor file and the pb cards of the enabled codes', set(changed) <= {'fairvalue/inputs.json', 'fairvalue/ranges.json', 'fairvalue/card_templates.json', 'fairvalue/pilot_peer_bvps.json'} | {'studies_rest/studies_rest/pb/%s.json' % c for c in _CODES}, changed)
+# fairvalue/card_number_baseline.json IS ON THIS LIST ON PURPOSE (2 January 2027). The writer took over the number
+# ceiling on 30 December 2026 - pilot_peer_reprice.py writes it rather than a person editing it - and this allowlist was
+# never told, so the assertion has been red since that day. It was invisible: on 31 December the run failed at 4zg
+# before reaching the card side, and every run after it declined at the gate, so nothing ran this assertion at all.
+t('PP1 reprice touches only the shared fairvalue tables, the frozen factor file, the number ceiling and the pb cards of the enabled codes', set(changed) <= {'fairvalue/inputs.json', 'fairvalue/ranges.json', 'fairvalue/card_templates.json', 'fairvalue/pilot_peer_bvps.json', 'fairvalue/card_number_baseline.json'} | {'studies_rest/studies_rest/pb/%s.json' % c for c in _CODES}, changed)
 # A CARD THE PILOT REFUSES IS AN OUTCOME, NOT A CRASH. This test used to index o1['MASR']['after'] directly, so a
 # legitimate refusal killed the whole suite with a KeyError and close-build step 6 died in a traceback that named
 # nothing: on 20 December 2026 the MASR card's printed band did not reproduce its own range, the pilot said so, and
@@ -493,10 +513,14 @@ def _step5(r):
     sc = lambda *a: subprocess.run([sys.executable] + list(a), capture_output=True, text=True, check=True, cwd=r)
     sc('scripts/ranges_reprice.py', '--root', r); sc('scripts/pb_reprice.py', r)
 _step5(r1); pbm = json.load(open(r1 + '/studies_rest/studies_rest/pb/MASR.json'))
-L = pbm['lines_ar'][1]
+# THE PANEL LINE IS FOUND BY WHAT IT SAYS, NOT BY ITS POSITION (2 January 2027). This read lines_ar[1] and the card
+# gained a sentence above it - the treasury-share note - so the assertion started reading the shares line and failed on
+# a card that was right. A line index is not a fact about the line.
+_panel = [x for x in (pbm.get('lines_ar') or []) if 'ELKA' in x]
+L = _panel[0] if _panel else ''
 tp('PP10 card after step 5: headline range = card range, price 6.70 kept, as_of 2026-12-02', ('(%.2f لـ %.2f)' % (pbm['range']['low'], pbm['range']['high'])) in pbm['headline_ar'] and pbm['price'] == 6.7 and pbm['as_of'] == '2026-12-02' and pbm['price_marker'] == 'below', pbm['headline_ar'])
 if A is not None:
-    t('PP11 panel line lists the new multiples, ends with a full stop, 11 names', L.endswith('.') and L.count('،') == 10 and ('ELKA %.2f' % A['peers']['ELKA'][0]) in L, L)
+    t('PP11 panel line lists the new multiples, ends with a full stop, 11 names', bool(_panel) and L.endswith('.') and L.count('،') == 10 and ('ELKA %.2f' % A['peers']['ELKA'][0]) in L, L)
 def _bf(x):
     s = ('%.4f' % x).rstrip('0'); d = s.split('.')[1] if '.' in s else ''
     return s + '0' * (2 - len(d)) if len(d) < 2 else s
