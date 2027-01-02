@@ -6160,7 +6160,7 @@
    "basis_of_base_note": "average capital employed: the comparative column is 31 December 2025, which is the opening of a period beginning 1 January 2026, so an average of the opening and the closing exists. The closing-only figure is 55,069,076,338 and would give 22.66; the record keeps the average because the comparative is the opening (main, 2 January 2027).",
    "base_closing": 55069076338,
    "base_opening": 55787410118,
-   "base_opening_note": "the closing 55,069,076,338 is the figure the record names; the opening 55,787,410,118 is DERIVED from the stored mean and that closing, not read from a statement - 2 x 55,428,243,228 - 55,069,076,338. It is recorded so the mean reproduces from fields, and it is marked derived so nobody treats it as a read."
+   "base_opening_note": "READ, not derived: the statement of financial position on page 4 of the 50-page interim filing prints both columns side by side - 2025/12/31 and 2026/9/30. Total assets 61,193,831,633 and current liabilities 5,406,421,515 at 31 December 2025 give capital employed 55,787,410,118; total assets 61,046,245,298 and current liabilities 5,977,168,960 at 30 September 2026 give 55,069,076,338. The mean of the two is 55,428,243,228, which is the stored base. The opening agrees to the pound with the figure that was previously derived from the stored mean, and it is now the page that says so."
   },
   "fcf": {
    "value": 6167890305,
